@@ -229,7 +229,7 @@ jobs:
             dist/turu_${VERSION}_darwin_amd64.tar.gz \
             dist/turu_${VERSION}_darwin_arm64.tar.gz \
             dist/turu_${VERSION}_windows_amd64.zip \
-            dist/turu_${VERSION}-contract-bundle.tar.gz \
+            dist/turu-${VERSION}-contract-bundle.tar.gz \
             dist/checksums.txt \
             dist/provenance.json
         env:
