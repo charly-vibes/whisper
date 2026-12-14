@@ -691,7 +691,7 @@ dependencies = [
 
 [[package]]
 name = "whisper-vibes"
-version = "0.11.2"
+version = "0.12.0"
 dependencies = [
  "assert_cmd",
  "clap",

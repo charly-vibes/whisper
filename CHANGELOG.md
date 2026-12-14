@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-14
+
+### Added
+
+- `--stdin` marker for `turu append` (`whisper-e3r`) — one-step heredoc appends (`turu append branch - <<< "text"` / `turu append branch --stdin`) without losing the piped payload to clap; explicit payloads are still accepted but a stderr warning says what was discarded when both stdin and `--text`/positional text are given
+- `turu resolve all` (`whisper-so`) — same scope vocabulary as `turu recall all`, so `all` is no longer a recall-only word; `resolve all` prints the scope's exact write destinations, auto-selecting `--json` on non-TTY stdout
+- Dynamic subcommand suggestions (`whisper-ck8`) — unrecognized verbs teach the canonical name instead of erroring: `turu remember ...` → "did you mean `turu append`?"; parse errors stay inside the genesis envelope in JSON mode and clap's rendered usage in human mode
+- Supersedes live-id hints (`whisper-r6l`) — `--supersedes` misses (already-superseded or foreign ids) list the scope's live entry ids from `turu recall <scope> --json` in the hint
+
+### Changed
+
+- An unreadable `WHISPER_CONFIG` file now warns (`whisper-e0i`) — sandboxed `$HOME`s pointing at unreadable configs previously resolved to a silent empty config; the warning fires only when the override path exists but can't be read
+- `turu doctor --fix` adoption contract documented in help (`whisper-yhr`) — "Content is never rewritten in place ... it moves byte-for-byte into the next appended entry"
+
+### Fixed
+
+- `tests/config.rs` env race (`whisper-1c5`) — `XDG_CONFIG_HOME`/`HOME` mutations across parallel tests serialized under a shared lock; previously a pass/fail/pass lottery that also ate pre-push runs
+
 ## [0.11.2] - 2026-11-16
 
 ### Fixed

@@ -56,3 +56,12 @@ docs/src/https:/
 
 # tool data dirs (managed by `ddl init --gates`)
 .testaruda/
+
+# tool data dirs (managed by `ddl init --gates`)
+
+# ddl: tracked beads export negates the global ignore (DDL-9kz.2)
+!.beads/
+.beads/embeddeddolt/
+# bd export writes a temp file during its atomic rename; a concurrent reader
+# must never see it as untracked churn (brief-drift gate snapshots porcelain)
+.beads/.~*

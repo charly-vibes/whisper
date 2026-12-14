@@ -1,12 +1,12 @@
 {
   "ok": true,
   "envelope_version": "0.1",
-  "cli_version": "0.4.0",
+  "cli_version": "0.5.0",
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T21:15:53.594614190Z",
+    "generated_at": "2026-12-14T22:42:56.939579936Z",
     "sources": [
       {
         "name": "beads",
@@ -18,14 +18,14 @@
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T21:15:11Z",
+        "observed_at": "2026-12-14T21:16:04Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "openspec",
         "status": "present",
-        "observed_at": "2026-12-14T21:07:36.094651779Z",
+        "observed_at": "2026-12-14T21:11:38Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -194,6 +194,12 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "d1d4f250d4d26fdc35c9b992b143fa0307369c14",
+        "committed_at": "2026-12-14T21:16:04Z",
+        "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)",
+        "outcome": null
+      },
+      {
         "sha": "25e10315269734e729c2be6612298c4de4f079f1",
         "committed_at": "2026-12-14T21:15:11Z",
         "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)",
@@ -216,12 +222,6 @@
         "committed_at": "2026-12-14T21:00:08Z",
         "subject": "feat(turu): apply wave 2 (whisper-w31 whisper-0so whisper-e0i whisper-1c5)",
         "outcome": null
-      },
-      {
-        "sha": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
-        "committed_at": "2026-12-14T20:47:22Z",
-        "subject": "feat(turu): apply wave 1 (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr)",
-        "outcome": null
       }
     ],
     "health": {
@@ -240,11 +240,11 @@
       "applied": true,
       "omitted_counts": {
         "next": 1,
-        "recent": 128
+        "recent": 129
       }
     },
-    "head_sha": "25e10315269734e729c2be6612298c4de4f079f1",
-    "source_hash": "507a0856d13a5afeae0f34b782e686a3014f56a5a863439fa655717df3bc721a",
+    "head_sha": "d1d4f250d4d26fdc35c9b992b143fa0307369c14",
+    "source_hash": "7a7b69eeb8e6b971785107eb4fdb9a82de6cf02b2ed2bb85eb9884bea9603996",
     "warnings": []
   },
   "warnings": [],
