@@ -1,4 +1,4 @@
-# Validate topic input early — reject before the payload is consumed
+# Validate topic input early (whisper-w31) — reject before the payload is consumed
 
 ## Why
 

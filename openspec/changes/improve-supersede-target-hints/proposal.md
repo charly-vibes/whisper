@@ -1,4 +1,4 @@
-# Improve supersede target hints — surface in-scope entry IDs on miss
+# Improve supersede target hints (whisper-r6l) — surface in-scope entry IDs on miss
 
 ## Why
 

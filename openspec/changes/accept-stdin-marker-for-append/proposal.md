@@ -1,4 +1,4 @@
-# Accept stdin marker for append — one-step heredocs stay on the turu path
+# Accept stdin marker for append (whisper-e3r) — one-step heredocs stay on the turu path
 
 ## Why
 

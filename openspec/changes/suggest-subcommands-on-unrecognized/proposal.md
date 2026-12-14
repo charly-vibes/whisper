@@ -1,4 +1,4 @@
-# Suggest subcommands on unrecognized verbs — teach the canonical name, never alias it
+# Suggest subcommands on unrecognized verbs (whisper-8ck) — teach the canonical name, never alias it
 
 ## Why
 
