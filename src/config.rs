@@ -111,10 +111,7 @@ impl Resolved {
     }
 }
 
-/// Path of the global config file: `WHISPER_CONFIG` when set, else the default.
-///
-/// The override replaces the path entirely so sandboxed HOMEs can point at a
-/// mounted config carrying `[groups.*]`.
+/// Global config path: `WHISPER_CONFIG` when set (replacing the default entirely for sandboxed HOMEs), else the default.
 pub fn global_path() -> PathBuf {
     if let Some(p) = std::env::var_os("WHISPER_CONFIG")
         && !p.is_empty()
@@ -145,8 +142,7 @@ pub fn expand_tilde(path: &str) -> PathBuf {
     PathBuf::from(path)
 }
 
-/// Walk up from `start` looking for `<dir>/.whisper/config.toml`.
-/// Returns `(config dir, parsed config)` on the first hit.
+/// Walk up from `start` looking for `<dir>/.whisper/config.toml`, returning the first hit as `(config dir, parsed config)`.
 pub fn find_repo_config(start: &Path) -> Option<(PathBuf, RepoConfig)> {
     let mut dir = Some(start.to_path_buf());
     while let Some(d) = dir {
@@ -196,10 +192,19 @@ pub fn load(cwd: &Path, repo_key: &str) -> Result<Resolved> {
 
 /// Parse the global config (default when the file is absent).
 fn load_global() -> Result<GlobalConfig> {
-    match std::fs::read_to_string(global_path()) {
+    let path = global_path();
+    match std::fs::read_to_string(&path) {
         Ok(raw) => toml::from_str(&raw)
-            .map_err(|e| WhisperError::new(format!("parsing {}: {e}", global_path().display()))),
-        Err(_) => Ok(GlobalConfig::default()),
+            .map_err(|e| WhisperError::new(format!("parsing {}: {e}", path.display()))),
+        Err(_) => {
+            if std::env::var_os("WHISPER_CONFIG").is_some() && path.exists() {
+                eprintln!(
+                    "warning: WHISPER_CONFIG file is unreadable: {}",
+                    path.display()
+                );
+            }
+            Ok(GlobalConfig::default())
+        }
     }
 }
 
@@ -214,9 +219,7 @@ fn global_default_root() -> Result<PathBuf> {
     ))
 }
 
-/// Declarative routing mode (gh-3): validated eagerly so a typo in
-/// `.whisper/config.toml` fails the invocation with a suggestion
-/// instead of silently falling back to the default mode.
+/// Declarative routing mode (gh-3): a typo fails the invocation with a suggestion instead of silent fallback.
 fn routing_of(repo_cfg: &Option<RepoConfig>) -> Result<Routing> {
     match repo_cfg.as_ref().and_then(|c| c.routing.as_ref()) {
         Some(raw) => Routing::parse_value(raw),
@@ -224,9 +227,7 @@ fn routing_of(repo_cfg: &Option<RepoConfig>) -> Result<Routing> {
     }
 }
 
-/// Group resolution order: repo config's explicit `group`, then global
-/// membership lists. Group root beats the global workspace root for
-/// repo/branch/worktree scopes.
+/// Group resolution: repo config's explicit `group`, then global membership lists; the group root wins for repo/branch/worktree scopes.
 fn resolve_group(
     repo_cfg: &Option<RepoConfig>,
     global: &GlobalConfig,
@@ -295,14 +296,12 @@ mod tests {
     /// Isolate env mutation: parallel test threads share the process env.
     static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
-    /// Lock helper keeping unwrap counts within the gate: returns the guard.
     fn env_guard() -> std::sync::MutexGuard<'static, ()> {
         ENV_LOCK
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
-    /// Result helper: panic with the error text instead of `.expect`.
     fn must<T>(r: Result<T>) -> T {
         match r {
             Ok(v) => v,

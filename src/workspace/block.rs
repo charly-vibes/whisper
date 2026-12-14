@@ -38,7 +38,8 @@ pub fn managed_block_content(facts: &Facts, resolved: &Resolved) -> Result<Strin
            - worktree → {}\n\
          {}\
          - Commands: `turu resolve <scope>` · `turu append <scope> [--global] --text ... [--topic k] [--supersedes id]` · `turu recall <scope> [--topic k] [--budget bytes]` · `turu distill <scope> --begin|--commit` · `turu bundle pack|unpack` · `turu status` · `turu doctor` · `turu feedback <kind>`\n\
-         - JSON is stdout-only: never merge stderr into `--json` stdout (no `2>&1`); human/error lines go to stderr, so `turu x --json | python3 -c json.load` is safe\n",
+         - JSON is stdout-only: never merge stderr into `--json` stdout (no `2>&1`); human/error lines go to stderr, so `turu x --json | python3 -c json.load` is safe\n\
+         - --supersedes targets a live in-scope entry id (from `turu recall <scope> --json`); already-superseded or foreign ids error with the scope's live-id hints\n",
         resolved.workspace_root.display(),
         group_note(resolved),
         facts.repo_key,

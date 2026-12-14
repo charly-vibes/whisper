@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-14T21:01:16.534309894+00:00",
+  "generated_at": "2026-12-14T21:10:32.132580541+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-14T21:01:14.694066353+00:00",
+        "observed_at": "2026-12-14T21:10:31.416649718+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.4.0",
@@ -33,8 +33,8 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-14T21:01:14.582487840Z",
-            "head_sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
+            "generated_at": "2026-12-14T21:10:31.379208042Z",
+            "head_sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
             "health": {
               "basis": "signals",
               "owner": null,
@@ -188,6 +188,12 @@
             "purpose_lite": null,
             "recent": [
               {
+                "committed_at": "2026-12-14T21:01:23Z",
+                "outcome": null,
+                "sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
+                "subject": "chore(tracker): close all applied audit tickets with sha evidence (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr whisper-d7p whisper-w31 whisper-0so whisper-e0i)"
+              },
+              {
                 "committed_at": "2026-12-14T21:00:08Z",
                 "outcome": null,
                 "sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
@@ -210,16 +216,10 @@
                 "outcome": null,
                 "sha": "7f404a6570c2611108b1942ab73981241a7a3f29",
                 "subject": "chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)"
-              },
-              {
-                "committed_at": "2026-12-14T18:22:35Z",
-                "outcome": null,
-                "sha": "b212751b11de0a21d03b76d84b72bbf8d95be293",
-                "subject": "chore(wai): close session — 4 friction change proposals, corrected audit baseline (whisper-r6l e3r 8ck w31 0so 43l)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "416e51348e05b10644dfffabd29b2e116887ca02479fd426a2fd0722bc771f79",
+            "source_hash": "ded87052dc7183e8952171b9c818cb5f04741964cf4f722c13f4996158bea110",
             "sources": [
               {
                 "detail": null,
@@ -231,14 +231,14 @@
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-14T21:00:08Z",
+                "observed_at": "2026-12-14T21:01:23Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "openspec",
-                "observed_at": "2026-12-14T18:31:13.540032189Z",
+                "observed_at": "2026-12-14T21:07:36.094651779Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -261,7 +261,7 @@
               "applied": true,
               "omitted_counts": {
                 "next": 2,
-                "recent": 125
+                "recent": 126
               }
             },
             "warnings": []
@@ -280,7 +280,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-14T21:01:16.344143959+00:00",
+        "observed_at": "2026-12-14T21:10:31.939532412+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -471,26 +471,26 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-14T21:01:16.353302936+00:00",
+        "observed_at": "2026-12-14T21:10:31.951488018+00:00",
         "staleness": "fresh",
         "payload": {
-          "ahead": 2,
+          "ahead": 0,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 13,
+          "dirty_files": 15,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-14T21:01:16.534301438+00:00",
+        "observed_at": "2026-12-14T21:10:32.132573127+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,
           "changes": [
             {
               "completedTasks": 0,
-              "lastModified": "2026-12-14T18:31:13.540Z",
+              "lastModified": "2026-12-14T21:07:36.095Z",
               "name": "validate-topic-input-early",
               "status": "in-progress",
               "totalTasks": 10

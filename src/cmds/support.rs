@@ -111,14 +111,13 @@ pub(crate) fn collect_text(
     let dash_marker = text == Some("-");
     if use_stdin {
         if dash_marker {
-            return Err(WhisperError::new(
-                "conflicting payload sources: positional '-' and --stdin both request stdin",
-            )
-            .with_suggestion("pass either '-' or --stdin, not both"));
+            return Err(conflict_err());
         }
+        warn_discarded(text, texts);
         return read_stdin();
     }
     if dash_marker {
+        warn_discarded(text, texts);
         return read_stdin();
     }
     let mut joined = texts.to_vec();
@@ -132,6 +131,23 @@ pub(crate) fn collect_text(
         return read_stdin();
     }
     Ok(String::new())
+}
+
+/// Conflicting payload request: `-` and `--stdin` both ask for stdin.
+fn conflict_err() -> WhisperError {
+    WhisperError::new("conflicting payload sources: positional '-' and --stdin both request stdin")
+        .with_suggestion("pass either '-' or --stdin, not both")
+}
+
+/// Warn on stderr when explicit payloads are discarded in favor of stdin.
+fn warn_discarded(text: Option<&str>, texts: &[String]) {
+    let dropped =
+        texts.iter().any(|t| !t.is_empty()) || text.is_some_and(|t| !t.is_empty() && t != "-");
+    if dropped {
+        eprintln!(
+            "warning: non-empty --text/positional payloads ignored because stdin was requested"
+        );
+    }
 }
 
 fn read_stdin() -> whisper::Result<String> {

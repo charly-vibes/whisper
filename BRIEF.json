@@ -6,7 +6,7 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T21:01:14.530868901Z",
+    "generated_at": "2026-12-14T21:10:31.359074408Z",
     "sources": [
       {
         "name": "beads",
@@ -18,14 +18,14 @@
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T21:00:08Z",
+        "observed_at": "2026-12-14T21:01:23Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "openspec",
         "status": "present",
-        "observed_at": "2026-12-14T18:31:13.540032189Z",
+        "observed_at": "2026-12-14T21:07:36.094651779Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -204,6 +204,12 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
+        "committed_at": "2026-12-14T21:01:23Z",
+        "subject": "chore(tracker): close all applied audit tickets with sha evidence (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr whisper-d7p whisper-w31 whisper-0so whisper-e0i)",
+        "outcome": null
+      },
+      {
         "sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
         "committed_at": "2026-12-14T21:00:08Z",
         "subject": "feat(turu): apply wave 2 (whisper-w31 whisper-0so whisper-e0i whisper-1c5)",
@@ -226,12 +232,6 @@
         "committed_at": "2026-12-14T18:32:17Z",
         "subject": "chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)",
         "outcome": null
-      },
-      {
-        "sha": "b212751b11de0a21d03b76d84b72bbf8d95be293",
-        "committed_at": "2026-12-14T18:22:35Z",
-        "subject": "chore(wai): close session — 4 friction change proposals, corrected audit baseline (whisper-r6l e3r 8ck w31 0so 43l)",
-        "outcome": null
       }
     ],
     "health": {
@@ -250,11 +250,11 @@
       "applied": true,
       "omitted_counts": {
         "next": 2,
-        "recent": 125
+        "recent": 126
       }
     },
-    "head_sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
-    "source_hash": "416e51348e05b10644dfffabd29b2e116887ca02479fd426a2fd0722bc771f79",
+    "head_sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
+    "source_hash": "ded87052dc7183e8952171b9c818cb5f04741964cf4f722c13f4996158bea110",
     "warnings": []
   },
   "warnings": [],

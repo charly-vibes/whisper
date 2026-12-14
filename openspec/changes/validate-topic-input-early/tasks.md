@@ -2,7 +2,7 @@
 
 ## 1. Early validation (TDD: red→green)
 
-- [ ] 1.1 RED: failing test — `timeout 2 sh -c 'sleep 5 | turu append repo --topic "#x" --stdin --json'` exits 1 (not 124) with the `invalid topic '#x'` envelope; stdin is never consumed
+- [ ] 1.1 RED: failing test — `timeout 2 turu append repo --topic "#x" --stdin --json < <(sleep 5)` exits 1 (not 124) with the `invalid topic '#x'` envelope; stdin is never consumed (time turu directly — `sh -c 'sleep 5 | turu …'` exits 124 when the pipeline's `sleep` outlives turu's fast exit)
 - [ ] 1.2 GREEN: hoist `validate_topic(topic)` above `collect_text` in `append` (`src/cmds/knowledge.rs:22`)
 - [ ] 1.3 RED/GREEN: multi-word topic (`--topic "kaya evaluation"`) rejects identically via `--text` payloads — same message, same hint, no behavioral delta for text mode
 - [ ] 1.4 RED/GREEN: valid topics (bare key, empty) still append — regression guard

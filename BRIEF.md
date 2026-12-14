@@ -42,12 +42,12 @@ none
 
 ## Recent
 
+- ce8ffa07f0d0c48345d64c02eeead1db3649052d chore(tracker): close all applied audit tickets with sha evidence (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr whisper-d7p whisper-w31 whisper-0so whisper-e0i) (2026-12-14T21:01:23Z)
 - e5f7140ab6c047c9264021e66aa33fc40523b93b feat(turu): apply wave 2 (whisper-w31 whisper-0so whisper-e0i whisper-1c5) (2026-12-14T21:00:08Z)
 - 698c10bc194e4b933cfa480c1054c25e2e0fe019 feat(turu): apply wave 1 (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr) (2026-12-14T20:47:22Z)
 - 036e52934d0ba85c4149c4c49d87e242ed96d588 chore(tracker): apply issue-review fixes (whisper-r6l whisper-e3r whisper-8ck whisper-w31 whisper-0so whisper-43l whisper-bir whisper-yhr whisper-e0i whisper-d7p) (2026-12-14T18:53:31Z)
 - 7f404a6570c2611108b1942ab73981241a7a3f29 chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new) (2026-12-14T18:32:17Z)
-- b212751b11de0a21d03b76d84b72bbf8d95be293 chore(wai): close session — 4 friction change proposals, corrected audit baseline (whisper-r6l e3r 8ck w31 0so 43l) (2026-12-14T18:22:35Z)
-(125 more omitted)
+(126 more omitted)
 
 ## Health + confidence
 
@@ -59,11 +59,11 @@ Health: **amber** — basis: signals — owner: none — reason: orphan_commits:
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
 | beads | present | 2026-12-14T21:01:09Z | fresh | none |
-| git | present | 2026-12-14T21:00:08Z | fresh | none |
-| openspec | present | 2026-12-14T18:31:13Z | fresh | none |
+| git | present | 2026-12-14T21:01:23Z | fresh | none |
+| openspec | present | 2026-12-14T21:07:36Z | fresh | none |
 | whisper | present | 2026-10-15T14:38:02Z | stale | none |
 | curation | present | 2026-11-18T21:12:09Z | stale | none |
 
 Curation: updated_at 2026-11-18T21:12:09Z; confirmed_at none.
 
-Freshness: generated_at 2026-12-14T21:01:14Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-14T21:10:31Z; per-source observed_at and staleness are listed above.
