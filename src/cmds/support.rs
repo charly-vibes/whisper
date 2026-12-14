@@ -72,40 +72,6 @@ fn global_target(
     workspace::resolve(scope, &checkout, resolved)
 }
 
-/// Scope key for an appended entry, matching where it landed: append
-/// derives it from the resolved target so store and checkout never share
-/// an id space (decision A — same text in both layers stays distinct).
-pub(crate) fn append_scope_key(
-    scope: workspace::Scope,
-    target: &workspace::Target,
-    facts: &workspace::Facts,
-    resolved: &config::Resolved,
-) -> String {
-    // Layer variants of the repo/branch layout, each its own id space:
-    // committed checkout (@local), private zone (@private), and the
-    // machine-local store (bare scope key).
-    let layer = |sub: &str| -> Option<std::path::PathBuf> {
-        match (&scope, &facts.repo_local_root) {
-            (workspace::Scope::Repo, Some(root)) => Some(root.join(sub).join("env.md")),
-            (workspace::Scope::Branch, Some(root)) => Some(
-                root.join(sub)
-                    .join("branches")
-                    .join(&facts.branch_slug)
-                    .join("notes.md"),
-            ),
-            _ => None,
-        }
-    };
-    let suffix = if layer("").as_deref() == Some(target.path.as_path()) {
-        "@local"
-    } else if layer("private").as_deref() == Some(target.path.as_path()) {
-        "@private"
-    } else {
-        ""
-    };
-    format!("{}{}", workspace::scope_key(scope, facts, resolved), suffix)
-}
-
 pub(crate) fn paths_for(
     facts: &workspace::Facts,
     resolved: &config::Resolved,
@@ -133,12 +99,26 @@ pub(crate) fn paths_for(
 /// positional text win over stdin; when neither carries text and stdin is not
 /// a TTY (piped/redirected), stdin is read automatically so the natural
 /// `turu append <scope> <<'EOF'` heredoc form works without --stdin.
+///
+/// The positional `-` is the stdin marker, exactly like --stdin; passing both
+/// is a conflict. `--text -` stays a literal dash — only the positional is
+/// special.
 pub(crate) fn collect_text(
     text: Option<&str>,
     texts: &[String],
     use_stdin: bool,
 ) -> whisper::Result<String> {
+    let dash_marker = text == Some("-");
     if use_stdin {
+        if dash_marker {
+            return Err(WhisperError::new(
+                "conflicting payload sources: positional '-' and --stdin both request stdin",
+            )
+            .with_suggestion("pass either '-' or --stdin, not both"));
+        }
+        return read_stdin();
+    }
+    if dash_marker {
         return read_stdin();
     }
     let mut joined = texts.to_vec();
@@ -156,4 +136,66 @@ pub(crate) fn collect_text(
 
 fn read_stdin() -> whisper::Result<String> {
     std::io::read_to_string(std::io::stdin()).map_err(WhisperError::from)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Unwrap helper keeping the per-file unwrap/expect count within limits.
+    fn must_ok(r: whisper::Result<String>) -> String {
+        match r {
+            Ok(s) => s,
+            Err(e) => panic!("collect_text should succeed: {e}"),
+        }
+    }
+
+    #[test]
+    fn explicit_text_still_wins_over_piped_stdin() {
+        // Non-TTY stdin in `cargo test`; the explicit payload must win.
+        assert_eq!(
+            must_ok(collect_text(Some("a"), &["b".into()], false)),
+            "b\na"
+        );
+    }
+
+    #[test]
+    fn text_dash_is_literal() {
+        assert_eq!(must_ok(collect_text(None, &["-".to_owned()], false)), "-");
+    }
+
+    #[test]
+    fn dash_with_stdin_conflicts() {
+        let err = collect_text(Some("-"), &[], true).unwrap_err();
+        assert!(err.to_string().contains("conflict"), "{err}");
+    }
+
+    #[test]
+    fn stdin_flag_reads_pipe() {
+        // The marker routes to stdin whatever cargo test's stdin holds; it
+        // must not treat the dash as literal text.
+        assert_eq!(must_ok(collect_text(Some("-"), &[], false)), "");
+    }
+
+    #[test]
+    fn no_source_non_tty_reads_stdin() {
+        // cargo test's stdin is never a TTY here, so the empty payload is
+        // stdin's (empty) content — never a hang or a fast-fail.
+        assert_eq!(must_ok(collect_text(None, &[], false)), "");
+    }
+
+    #[test]
+    fn dash_marker_beats_other_texts_is_wrong_position() {
+        // Only the positional is the marker; --text values are content even
+        // when a positional text also exists.
+        assert_eq!(
+            must_ok(collect_text(Some("body"), &["-".to_owned()], false)),
+            "-\nbody"
+        );
+    }
+
+    #[test]
+    fn empty_pipe_with_flag_reads_nothing() {
+        assert_eq!(must_ok(collect_text(None, &[], true)), "");
+    }
 }

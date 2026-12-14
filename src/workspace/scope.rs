@@ -9,6 +9,7 @@ use crate::entry::{self, Entry, Item};
 use crate::{Result, WhisperError};
 
 use super::Facts;
+use super::supersede::supersede_miss_hint;
 
 /// Knowledge routing scope (from the incitaciones whisper skill).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -227,20 +228,24 @@ fn fast_path_append(target: &Target, raw: &str, new: Entry, id: String) -> Resul
     })
 }
 
-/// Mark the supersedes-target entry superseded (error when it is not in
-/// this scope file).
-fn mark_superseded(items: &mut [Item], sup: &str, id: &str) -> Result<()> {
-    match items
-        .iter_mut()
-        .find(|i| matches!(i, Item::Entry(e) if e.id == sup))
-    {
-        Some(Item::Entry(e)) => {
-            e.superseded_by = Some(id.to_string());
-            Ok(())
-        }
-        _ => Err(
+/// Mark the supersedes-target entry superseded. Only a live (non-superseded)
+/// entry in this scope file is a valid target: an unknown id, or one that is
+/// already superseded, is a miss — reported with a hint listing the scope's
+/// live ids.
+pub(crate) fn mark_superseded(items: &mut [Item], sup: &str, id: &str) -> Result<()> {
+    let live = items
+        .iter()
+        .position(|i| matches!(i, Item::Entry(e) if e.id == sup && e.superseded_by.is_none()));
+    let Some(idx) = live else {
+        return Err(
             WhisperError::new(format!("supersedes target not found in this scope: {sup}"))
-                .with_suggestion("turu recall <scope> --include-superseded to list entry ids"),
-        ),
+                .with_suggestion(supersede_miss_hint(items, sup)),
+        );
+    };
+    match &mut items[idx] {
+        Item::Entry(e) => e.superseded_by = Some(id.to_string()),
+        // Unreachable: the position predicate only matches Item::Entry.
+        Item::Line(_) => {}
     }
+    Ok(())
 }

@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-14T18:52:35.950170362+00:00",
+  "generated_at": "2026-12-14T20:21:55.327422589+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-14T18:52:35.255785803+00:00",
+        "observed_at": "2026-12-14T20:21:54.634377797+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.4.0",
@@ -36,7 +36,7 @@
                 "id": "whisper-r6l",
                 "priority": 1,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "openspec: apply improve-supersede-target-hints"
               },
               {
@@ -48,7 +48,7 @@
                 "id": "whisper-0so",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "turu resolve should accept scope 'all' for symmetry with recall"
               },
               {
@@ -60,7 +60,7 @@
                 "id": "whisper-w31",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "openspec: apply validate-topic-input-early"
               },
               {
@@ -72,7 +72,7 @@
                 "id": "whisper-yhr",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "turu doctor: adopt hand-written blocks into Format:1 entries"
               }
             ],
@@ -81,8 +81,8 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-14T18:52:35.218479452Z",
-            "head_sha": "7f404a6570c2611108b1942ab73981241a7a3f29",
+            "generated_at": "2026-12-14T20:21:54.596265326Z",
+            "head_sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
             "health": {
               "basis": "signals",
               "owner": null,
@@ -135,7 +135,7 @@
                 "id": "whisper-e3r",
                 "priority": 1,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "openspec: apply accept-stdin-marker-for-append"
               },
               {
@@ -147,7 +147,7 @@
                 "id": "whisper-r6l",
                 "priority": 1,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "openspec: apply improve-supersede-target-hints"
               },
               {
@@ -159,7 +159,7 @@
                 "id": "whisper-0so",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "turu resolve should accept scope 'all' for symmetry with recall"
               },
               {
@@ -189,7 +189,7 @@
                 "id": "whisper-8ck",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "openspec: apply suggest-subcommands-on-unrecognized"
               },
               {
@@ -199,7 +199,7 @@
                 "id": "whisper-bir",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "docs: envelope purity line in skill pack + managed block"
               },
               {
@@ -231,7 +231,7 @@
                 "id": "whisper-w31",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "openspec: apply validate-topic-input-early"
               },
               {
@@ -243,7 +243,7 @@
                 "id": "whisper-yhr",
                 "priority": 2,
                 "reason": null,
-                "status": "open",
+                "status": "in_progress",
                 "title": "turu doctor: adopt hand-written blocks into Format:1 entries"
               },
               {
@@ -283,16 +283,6 @@
                 "age_days": 0,
                 "blocked_by": [],
                 "confirmed_at": null,
-                "id": "whisper-e3r",
-                "priority": 1,
-                "reason": null,
-                "status": "open",
-                "title": "openspec: apply accept-stdin-marker-for-append"
-              },
-              {
-                "age_days": 0,
-                "blocked_by": [],
-                "confirmed_at": null,
                 "id": "whisper-29f",
                 "priority": 2,
                 "reason": null,
@@ -308,11 +298,27 @@
                 "reason": null,
                 "status": "open",
                 "title": "upstream genesis-vibes: flattened doc comments leak into every --help"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-d7p",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "DESIGN: adoption semantics for hand-written whisper entries"
               }
             ],
             "parked": [],
             "purpose_lite": null,
             "recent": [
+              {
+                "committed_at": "2026-12-14T18:53:31Z",
+                "outcome": null,
+                "sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
+                "subject": "chore(tracker): apply issue-review fixes (whisper-r6l whisper-e3r whisper-8ck whisper-w31 whisper-0so whisper-43l whisper-bir whisper-yhr whisper-e0i whisper-d7p)"
+              },
               {
                 "committed_at": "2026-12-14T18:32:17Z",
                 "outcome": null,
@@ -336,28 +342,22 @@
                 "outcome": null,
                 "sha": "fcd9e43255ee594bc2308f104b8b9c34f181354a",
                 "subject": "deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write)"
-              },
-              {
-                "committed_at": "2026-12-03T19:23:07Z",
-                "outcome": null,
-                "sha": "a4bcd4848d03d0199de4cceba5223a56846003f8",
-                "subject": "chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "6121574cb6246d46e4bb33aa250bdfb6961a123916d3a44d0bc031b08b39bbf4",
+            "source_hash": "cffe4a643f8c50098672f1a004f783f7d21b136fdbfff9ffc1898336951235ca",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-14T18:51:14Z",
+                "observed_at": "2026-12-14T19:59:38Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-14T18:32:17Z",
+                "observed_at": "2026-12-14T18:53:31Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -387,8 +387,8 @@
               "applied": true,
               "omitted_counts": {
                 "in_flight": 1,
-                "next": 6,
-                "recent": 122
+                "next": 2,
+                "recent": 123
               }
             },
             "warnings": []
@@ -407,11 +407,12 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-14T18:52:35.759052760+00:00",
+        "observed_at": "2026-12-14T20:21:55.137047928+00:00",
         "staleness": "fresh",
         "payload": [
           {
             "acceptance_criteria": "Dash marker and piped auto-read append exactly like --stdin; --text - stays a literal dash; TTY never blocks. Meter: printf fact | turu append branch - ; turu append branch --json - <<EOF parses as ok:true envelope; just test/lint green. Anti-goal: do not merge stderr into --json stdout; see design.md.",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:12:39Z",
             "created_by": "charly vibes",
@@ -419,12 +420,14 @@
             "dependent_count": 1,
             "description": "turu append <scope> - reads stdin; piped auto-read; TTY never blocks. Kills 12 in-window cat>> bypasses and the '-' clap failures. Change: openspec/changes/accept-stdin-marker-for-append (validated strict)",
             "estimated_minutes": 60,
+            "heartbeat_at": "2026-12-14T19:59:36Z",
             "id": "whisper-e3r",
             "issue_type": "task",
             "labels": [
               "afk",
               "complexity:l"
             ],
+            "lease_expires_at": "2026-12-14T20:04:36Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -434,12 +437,14 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 1,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:36Z",
+            "status": "in_progress",
             "title": "openspec: apply accept-stdin-marker-for-append",
-            "updated_at": "2026-12-14T18:50:28Z"
+            "updated_at": "2026-12-14T19:59:36Z"
           },
           {
             "acceptance_criteria": "Hint lists live in-scope entry ids on the miss; foreign/bd ids rejected with the hint naming entry id shape. Meter: turu append branch --supersedes 0922887 2>&1 | grep -F \"entry id\"; just test/lint green. Anti-goal: hint must verify live ids (no stale listing); see openspec/changes/improve-supersede-target-hints/design.md. Sequenced after whisper-e3r (shared scope.rs).",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:12:38Z",
             "created_by": "charly vibes",
@@ -457,12 +462,14 @@
             "dependent_count": 1,
             "description": "Dynamic supersedes-miss hint listing live in-scope entry ids + id-shape sentence. Top in-window error class (8 events, 7 projects). Change: openspec/changes/improve-supersede-target-hints (validated strict)",
             "estimated_minutes": 60,
+            "heartbeat_at": "2026-12-14T19:59:36Z",
             "id": "whisper-r6l",
             "issue_type": "task",
             "labels": [
               "afk",
               "complexity:l"
             ],
+            "lease_expires_at": "2026-12-14T20:04:36Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -472,9 +479,10 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 1,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:36Z",
+            "status": "in_progress",
             "title": "openspec: apply improve-supersede-target-hints",
-            "updated_at": "2026-12-14T18:50:28Z"
+            "updated_at": "2026-12-14T19:59:36Z"
           },
           {
             "acceptance_criteria": "Approved properties implemented as deterministic, isolated tests; cargo test passes; existing proptest suite and product behavior unchanged; .hegel/ ignored; build/runtime recorded in the ticket; any discovered bugs have separate bug tickets.",
@@ -559,6 +567,7 @@
             "dependency_count": 0,
             "dependent_count": 1,
             "description": "Rule the semantics before implementing whisper-yhr: how doctor adopts freeform blocks (cat >> bypasses) into Format:1 entries. Decisions needed: adoption trigger (doctor --fix vs dedicated verb vs distill-time), id/timestamp assignment (deterministic, never machine-specific), preservation invariant (content byte-for-byte), write path (append vs new internal path). Constraints: add-entry-model invariants; canonical-key determinism.",
+            "design": "Ruling (2026-12-14): (1) Trigger = turu doctor --fix; doctor owns the entry-format check, adoption happens where detection happens. Dedicated verb rejected (surface bloat); distill-time adoption rejected (implicit mutation). (2) Preservation: adopted block content moves byte-for-byte into the wrapped entry body; nothing rewritten in place. (3) id/timestamp: existing hash-based id scheme over (content + timestamp); timestamp = file mtime (best available local truth; TURU_NOW override respected for tests). (4) topic: empty. (5) Write path: atomic rewrite of the flagged file via the existing Format:1 serializer; only files doctor flags entry-format-warn are touched; --fix with no warns is a no-op message.",
             "estimated_minutes": 60,
             "id": "whisper-d7p",
             "issue_type": "task",
@@ -573,14 +582,16 @@
                 "src/entry.rs"
               ]
             },
+            "notes": "whisper-yhr unblocked",
             "owner": "charly.vibes@proton.me",
             "priority": 2,
             "status": "open",
             "title": "DESIGN: adoption semantics for hand-written whisper entries",
-            "updated_at": "2026-12-14T18:51:14Z"
+            "updated_at": "2026-12-14T19:59:36Z"
           },
           {
             "acceptance_criteria": "managed block + skill pack carry the purity line; turu sync regenerates cleanly; just test/lint green",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:31:29Z",
             "created_by": "charly vibes",
@@ -588,12 +599,14 @@
             "dependent_count": 0,
             "description": "Agents habitually merge stderr into --json stdout (2>&1 | python3 -c json.load), which breaks on turu's human error line — one confirmed crash (dulce-de-leche, 2026-12-14). stdout is pure JSON (verified live: human line goes to stderr); the contract just isn't written where agents read it. Add one line to the managed block (src/workspace/block.rs) and the skill pack references: never 2>&1 the --json envelope; pipe stdout only.",
             "estimated_minutes": 30,
+            "heartbeat_at": "2026-12-14T19:59:37Z",
             "id": "whisper-bir",
             "issue_type": "task",
             "labels": [
               "afk",
               "complexity:s"
             ],
+            "lease_expires_at": "2026-12-14T20:04:37Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -603,12 +616,14 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 2,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:37Z",
+            "status": "in_progress",
             "title": "docs: envelope purity line in skill pack + managed block",
-            "updated_at": "2026-12-14T18:50:30Z"
+            "updated_at": "2026-12-14T19:59:37Z"
           },
           {
             "acceptance_criteria": "Per the DESIGN ruling: either an adoption path with tests (content preserved byte-for-byte, ids assigned, doctor entry-format warns clear) or the manual healing recipe documented in the skill pack. Anti-goal: adoption must not rewrite content in place; see design ruling.",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:31:29Z",
             "created_by": "charly vibes",
@@ -626,12 +641,14 @@
             "dependent_count": 0,
             "description": "Implement the adoption semantics ruled in the DESIGN ticket that blocks this issue. Bypass cat >> writes leave freeform blocks that doctor flags (turu.entry-format warn) and recall ranking/distill cannot parse - 12 in-window bypass writes. Implementation follows the DESIGN ruling; never rewrite content in place.",
             "estimated_minutes": 90,
+            "heartbeat_at": "2026-12-14T19:59:37Z",
             "id": "whisper-yhr",
             "issue_type": "task",
             "labels": [
               "afk",
               "complexity:l"
             ],
+            "lease_expires_at": "2026-12-14T20:04:37Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -641,9 +658,10 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 2,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:37Z",
+            "status": "in_progress",
             "title": "turu doctor: adopt hand-written blocks into Format:1 entries",
-            "updated_at": "2026-12-14T18:50:31Z"
+            "updated_at": "2026-12-14T19:59:37Z"
           },
           {
             "acceptance_criteria": "Local gate (Meter): ! turu --help | grep -q Clap-derivable. Close condition: upstream genesis-vibes fix merged or vendored patch lands in this repo; add external_ref when the upstream PR exists.",
@@ -674,6 +692,7 @@
           },
           {
             "acceptance_criteria": "Envelope data shape: data is an object with keys global, repo, branch, worktree, group mapping to resolved path strings or null. Meter: turu resolve all --json | python3 -c \"import json,sys; d=json.load(sys.stdin); assert d[\\\"ok\\\"] and set(d[\\\"data\\\"]) >= {\\\"global\\\",\\\"repo\\\"}\". Sequenced after whisper-w31 (shared scope.rs).",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:12:40Z",
             "created_by": "charly vibes",
@@ -691,12 +710,14 @@
             "dependent_count": 0,
             "description": "recall accepts 'all'; resolve rejects it (src/workspace/scope.rs:39) — agents guess 'resolve all' and fail (pre-window 1 event; 0 in-window). Small polish; also fix the resolve/recall scope-list drift in help text.",
             "estimated_minutes": 30,
+            "heartbeat_at": "2026-12-14T19:59:38Z",
             "id": "whisper-0so",
             "issue_type": "task",
             "labels": [
               "afk",
               "complexity:l"
             ],
+            "lease_expires_at": "2026-12-14T20:04:38Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -706,12 +727,14 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 2,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:38Z",
+            "status": "in_progress",
             "title": "turu resolve should accept scope 'all' for symmetry with recall",
-            "updated_at": "2026-12-14T18:50:29Z"
+            "updated_at": "2026-12-14T19:59:38Z"
           },
           {
             "acceptance_criteria": "Invalid topic rejects before stdin consumption. Meter: timeout 2 sh -c \"sleep 5 | turu append repo --topic #x --stdin --json\" exits 1 not 124; valid topics still append; just test/lint green. Sequenced after whisper-r6l (shared scope.rs).",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:12:40Z",
             "created_by": "charly vibes",
@@ -729,12 +752,14 @@
             "dependent_count": 1,
             "description": "Hoist validate_topic before collect_text: invalid topic fails without consuming stdin (3 in-window events incl. blocking-stdin hang risk). No auto-slugify. Change: openspec/changes/validate-topic-input-early (validated strict)",
             "estimated_minutes": 45,
+            "heartbeat_at": "2026-12-14T19:59:37Z",
             "id": "whisper-w31",
             "issue_type": "task",
             "labels": [
               "afk",
               "complexity:l"
             ],
+            "lease_expires_at": "2026-12-14T20:04:37Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -744,12 +769,14 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 2,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:37Z",
+            "status": "in_progress",
             "title": "openspec: apply validate-topic-input-early",
-            "updated_at": "2026-12-14T18:50:29Z"
+            "updated_at": "2026-12-14T19:59:37Z"
           },
           {
             "acceptance_criteria": "Meter: turu remember | grep -F \"did you mean\" ; turu remember --json parses as ok:false envelope (exit 2); turu --help unchanged (no new verbs). Anti-goals per design.md (no aliases; help stays raw). The new synonym module carries a Purpose/Responsibilities/Rationale file header.",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:12:39Z",
             "created_by": "charly vibes",
@@ -757,12 +784,14 @@
             "dependent_count": 0,
             "description": "Did-you-mean via data-driven synonym table at error time (NO aliases — user decision); clap parse errors wrapped in genesis envelope under --json. Change: openspec/changes/suggest-subcommands-on-unrecognized (validated strict)",
             "estimated_minutes": 75,
+            "heartbeat_at": "2026-12-14T19:59:37Z",
             "id": "whisper-8ck",
             "issue_type": "task",
             "labels": [
               "afk",
               "complexity:l"
             ],
+            "lease_expires_at": "2026-12-14T20:04:37Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -772,9 +801,10 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 2,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:37Z",
+            "status": "in_progress",
             "title": "openspec: apply suggest-subcommands-on-unrecognized",
-            "updated_at": "2026-12-14T18:50:28Z"
+            "updated_at": "2026-12-14T19:59:37Z"
           },
           {
             "comment_count": 0,
@@ -814,6 +844,7 @@
           },
           {
             "acceptance_criteria": "a sandboxed HOME with a repo joined to a group resolves routing without envelope errors, via an explicit override",
+            "assignee": "charly vibes",
             "comment_count": 0,
             "created_at": "2026-12-14T18:31:30Z",
             "created_by": "charly vibes",
@@ -821,12 +852,14 @@
             "dependent_count": 0,
             "description": "Envelope error 'repo config joins group founders but it is not defined in $HOME/.config/whisper/config.toml' (alfa sandbox, 2026-12-08, in-window): group routing reads only $HOME/.config/whisper/config.toml, so sandboxes/containers with a fresh HOME lose group routing. Consider WHISPER_CONFIG / WHISPER_HOME env overrides or repo-anchored group definitions; keep canonical-key determinism (never machine-specific).",
             "estimated_minutes": 45,
+            "heartbeat_at": "2026-12-14T19:59:38Z",
             "id": "whisper-e0i",
             "issue_type": "task",
             "labels": [
               "complexity:l",
               "design"
             ],
+            "lease_expires_at": "2026-12-14T20:04:38Z",
             "metadata": {
               "base_commit": "7f404a6570c2611108b1942ab73981241a7a3f29",
               "files": [
@@ -836,9 +869,10 @@
             },
             "owner": "charly.vibes@proton.me",
             "priority": 3,
-            "status": "open",
+            "started_at": "2026-12-14T19:59:38Z",
+            "status": "in_progress",
             "title": "group definitions not portable to sandboxed $HOME",
-            "updated_at": "2026-12-14T18:50:30Z"
+            "updated_at": "2026-12-14T19:59:38Z"
           },
           {
             "comment_count": 0,
@@ -862,19 +896,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-14T18:52:35.768895675+00:00",
+        "observed_at": "2026-12-14T20:21:55.146436535+00:00",
         "staleness": "fresh",
         "payload": {
           "ahead": 0,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 13,
+          "dirty_files": 24,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-14T18:52:35.950166094+00:00",
+        "observed_at": "2026-12-14T20:21:55.327416057+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,

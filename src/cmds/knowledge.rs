@@ -4,7 +4,7 @@ use whisper::{WhisperError, distill, entry, recall, workspace};
 
 use crate::{Cli, Commands};
 
-use super::support::{append_scope_key, append_target, collect_text, scope_name};
+use super::support::{append_target, collect_text, scope_name};
 use super::{Arm, Ctx};
 
 #[allow(clippy::too_many_arguments)]
@@ -25,7 +25,7 @@ pub(crate) fn append(
     let ts = entry::parse_or_now(std::env::var("TURU_NOW").ok().as_deref())?;
     let report = workspace::append_entry(
         &target,
-        &append_scope_key(scope, &target, &ctx.facts, &ctx.resolved),
+        &workspace::append_scope_key(scope, &target, &ctx.facts, &ctx.resolved),
         &text,
         topic,
         supersedes,

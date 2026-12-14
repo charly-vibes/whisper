@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T18:52:35.197713497Z",
+    "generated_at": "2026-12-14T20:21:54.575929994Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-14T18:51:14Z",
+        "observed_at": "2026-12-14T19:59:38Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T18:32:17Z",
+        "observed_at": "2026-12-14T18:53:31Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -86,7 +86,7 @@
       {
         "id": "whisper-e3r",
         "title": "openspec: apply accept-stdin-marker-for-append",
-        "status": "open",
+        "status": "in_progress",
         "priority": 1,
         "blocked_by": [],
         "age_days": 0,
@@ -96,7 +96,7 @@
       {
         "id": "whisper-r6l",
         "title": "openspec: apply improve-supersede-target-hints",
-        "status": "open",
+        "status": "in_progress",
         "priority": 1,
         "blocked_by": [
           "whisper-e3r"
@@ -108,7 +108,7 @@
       {
         "id": "whisper-0so",
         "title": "turu resolve should accept scope 'all' for symmetry with recall",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [
           "whisper-w31"
@@ -140,7 +140,7 @@
       {
         "id": "whisper-8ck",
         "title": "openspec: apply suggest-subcommands-on-unrecognized",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [],
         "age_days": 0,
@@ -150,7 +150,7 @@
       {
         "id": "whisper-bir",
         "title": "docs: envelope purity line in skill pack + managed block",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [],
         "age_days": 0,
@@ -180,7 +180,7 @@
       {
         "id": "whisper-w31",
         "title": "openspec: apply validate-topic-input-early",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [
           "whisper-r6l"
@@ -192,7 +192,7 @@
       {
         "id": "whisper-yhr",
         "title": "turu doctor: adopt hand-written blocks into Format:1 entries",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [
           "whisper-d7p"
@@ -228,7 +228,7 @@
       {
         "id": "whisper-r6l",
         "title": "openspec: apply improve-supersede-target-hints",
-        "status": "open",
+        "status": "in_progress",
         "priority": 1,
         "blocked_by": [
           "whisper-e3r"
@@ -240,7 +240,7 @@
       {
         "id": "whisper-0so",
         "title": "turu resolve should accept scope 'all' for symmetry with recall",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [
           "whisper-w31"
@@ -252,7 +252,7 @@
       {
         "id": "whisper-w31",
         "title": "openspec: apply validate-topic-input-early",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [
           "whisper-r6l"
@@ -264,7 +264,7 @@
       {
         "id": "whisper-yhr",
         "title": "turu doctor: adopt hand-written blocks into Format:1 entries",
-        "status": "open",
+        "status": "in_progress",
         "priority": 2,
         "blocked_by": [
           "whisper-d7p"
@@ -296,16 +296,6 @@
         "confirmed_at": null
       },
       {
-        "id": "whisper-e3r",
-        "title": "openspec: apply accept-stdin-marker-for-append",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "whisper-29f",
         "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)",
         "status": "open",
@@ -324,11 +314,27 @@
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
+      },
+      {
+        "id": "whisper-d7p",
+        "title": "DESIGN: adoption semantics for hand-written whisper entries",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
       }
     ],
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
+        "committed_at": "2026-12-14T18:53:31Z",
+        "subject": "chore(tracker): apply issue-review fixes (whisper-r6l whisper-e3r whisper-8ck whisper-w31 whisper-0so whisper-43l whisper-bir whisper-yhr whisper-e0i whisper-d7p)",
+        "outcome": null
+      },
       {
         "sha": "7f404a6570c2611108b1942ab73981241a7a3f29",
         "committed_at": "2026-12-14T18:32:17Z",
@@ -352,12 +358,6 @@
         "committed_at": "2026-12-03T21:44:09Z",
         "subject": "deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write)",
         "outcome": null
-      },
-      {
-        "sha": "a4bcd4848d03d0199de4cceba5223a56846003f8",
-        "committed_at": "2026-12-03T19:23:07Z",
-        "subject": "chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)",
-        "outcome": null
       }
     ],
     "health": {
@@ -376,12 +376,12 @@
       "applied": true,
       "omitted_counts": {
         "in_flight": 1,
-        "next": 6,
-        "recent": 122
+        "next": 2,
+        "recent": 123
       }
     },
-    "head_sha": "7f404a6570c2611108b1942ab73981241a7a3f29",
-    "source_hash": "6121574cb6246d46e4bb33aa250bdfb6961a123916d3a44d0bc031b08b39bbf4",
+    "head_sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
+    "source_hash": "cffe4a643f8c50098672f1a004f783f7d21b136fdbfff9ffc1898336951235ca",
     "warnings": []
   },
   "warnings": [],

@@ -10,6 +10,7 @@
 
 use std::path::{Path, PathBuf};
 
+use crate::config::Resolved;
 use genesis::git;
 use serde::{Deserialize, Serialize};
 
@@ -17,6 +18,7 @@ mod block;
 mod init;
 mod resolve;
 mod scope;
+mod supersede;
 
 pub use block::{agents_sync, managed_block_content, turu_injector};
 pub use init::{
@@ -142,6 +144,40 @@ pub fn collect_facts(dir: &Path) -> Facts {
 // ---------------------------------------------------------------------------
 // Scope routing
 // ---------------------------------------------------------------------------
+
+/// Scope key for an appended entry, matching where it landed: append
+/// derives it from the resolved target so store and checkout never share
+/// an id space (decision A — same text in both layers stays distinct).
+pub fn append_scope_key(
+    scope: Scope,
+    target: &Target,
+    facts: &Facts,
+    resolved: &Resolved,
+) -> String {
+    // Layer variants of the repo/branch layout, each its own id space:
+    // committed checkout (@local), private zone (@private), and the
+    // machine-local store (bare scope key).
+    let layer = |sub: &str| -> Option<PathBuf> {
+        match (&scope, &facts.repo_local_root) {
+            (Scope::Repo, Some(root)) => Some(root.join(sub).join("env.md")),
+            (Scope::Branch, Some(root)) => Some(
+                root.join(sub)
+                    .join("branches")
+                    .join(&facts.branch_slug)
+                    .join("notes.md"),
+            ),
+            _ => None,
+        }
+    };
+    let suffix = if layer("").as_deref() == Some(target.path.as_path()) {
+        "@local"
+    } else if layer("private").as_deref() == Some(target.path.as_path()) {
+        "@private"
+    } else {
+        ""
+    };
+    format!("{}{}", scope_key(scope, facts, resolved), suffix)
+}
 
 #[cfg(test)]
 mod uw {

@@ -140,7 +140,13 @@ pub(crate) enum Commands {
     /// Migrate legacy repo-key directories into the canonical key.
     Consolidate,
     /// Deep workspace diagnostics (layout, groups, managed block, legacy keys).
-    Doctor,
+    Doctor {
+        /// Adopt freeform blocks in knowledge files as Format:1 entries
+        /// (fixes the `turu.entry-format` warn). Content is never rewritten
+        /// in place — it moves byte-for-byte into wrapped entries.
+        #[arg(long)]
+        fix: bool,
+    },
     /// Inject/refresh the turu managed block in the agent-facing file.
     Sync {
         /// Target file (default: AGENTS.md at the repo root).
@@ -202,12 +208,84 @@ pub(crate) enum SkillCommand {
 }
 
 fn main() {
-    let cli = Cli::parse();
+    let cli = match Cli::try_parse() {
+        Ok(cli) => cli,
+        Err(err) => exit(handle_parse_error(err)),
+    };
     FORMAT.with(|f| f.set(cli.format.format()));
     VERBOSITY.with(|v| v.set(cli.verbose.verbosity()));
 
     let code = run(cli);
     exit(code);
+}
+
+/// Parse-error contract: help/version are successful displays (raw output,
+/// exit 0); every other clap error exits 2 — human mode keeps clap's rendered
+/// guidance plus a canonical-verb tip when the miss is a known synonym, and
+/// `--json` mode emits the standard error envelope so stdout always parses.
+fn handle_parse_error(err: clap::Error) -> i32 {
+    use clap::error::ErrorKind;
+
+    if matches!(
+        err.kind(),
+        ErrorKind::DisplayHelp | ErrorKind::DisplayVersion
+    ) {
+        let _ = err.print();
+        return 0;
+    }
+
+    let format = format_from_args();
+    FORMAT.with(|f| f.set(format));
+    // The tip teaches the canonical verb; it goes to stderr in both modes so
+    // piped agents scanning stderr see it too (the envelope carries it in
+    // hints[] under --json).
+    let tip = cmds::clap_errors::invalid_subcommand_tip(&err);
+    if let Some(tip) = &tip {
+        let _ = writeln!(std::io::stderr(), "{tip}");
+    }
+
+    if format == OutputFormat::Json {
+        emit_err(&parse_error_json_output(&err));
+    } else {
+        let _ = err.print();
+    }
+    2
+}
+
+/// The `--json` parse-error envelope: standard failure Output carrying the
+/// clap error message, plus the parse hint as the next step when one exists.
+fn parse_error_json_output(err: &clap::Error) -> Output<String> {
+    let mut out = Output::<String>::failure(cmds::clap_errors::error_message(err));
+    if let Some(hint) = cmds::clap_errors::hint_for(err) {
+        out = out.with_next_step(hint);
+    }
+    out
+}
+
+/// Resolve the output format from raw args: `--json`/`-j` wins, `--human`
+/// forces human, otherwise TTY auto-detection (CliFormat's default rules).
+fn format_from_args() -> OutputFormat {
+    let mut json = false;
+    let mut human = false;
+    for arg in std::env::args().skip(1) {
+        match arg.as_str() {
+            "--json" | "-j" => json = true,
+            "--human" => human = true,
+            _ => {}
+        }
+    }
+    if json {
+        OutputFormat::Json
+    } else if human {
+        OutputFormat::Human
+    } else {
+        use std::io::IsTerminal;
+        if std::io::stdout().is_terminal() {
+            OutputFormat::Human
+        } else {
+            OutputFormat::Json
+        }
+    }
 }
 
 fn run(cli: Cli) -> i32 {

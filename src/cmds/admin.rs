@@ -6,16 +6,33 @@ use whisper::{CLI_VERSION, WhisperError, doctor, skill_pack, workspace};
 
 use super::{Arm, Ctx};
 
-pub(crate) fn doctor_cmd(ctx: &Ctx) -> whisper::Result<Arm> {
+pub(crate) fn doctor_cmd(ctx: &Ctx, fix: bool) -> whisper::Result<Arm> {
+    // Adoption runs before the check sweep, so `doctor --fix` reports the
+    // post-fix state; without --fix the sweep stays read-only (whisper-d7p).
+    let adopted = if fix {
+        Some(doctor::adopt_freeform(&ctx.facts, &ctx.resolved)?)
+    } else {
+        None
+    };
     let report = doctor::run_checks(&ctx.facts, &ctx.resolved, &ctx.cwd);
     // Advisory leak-shape findings surface in warnings[] too (3.2c).
     let warnings = doctor::leak_warnings(&ctx.facts, &ctx.resolved);
-    let hint = if report.is_healthy() {
-        "workspace is healthy".to_string()
-    } else {
-        "apply the listed fix commands, or run `turu init`".to_string()
+    let hint = match &adopted {
+        Some(a) if a.entries == 0 => "no freeform content flagged — nothing to adopt".to_string(),
+        Some(a) => format!(
+            "adopted {} freeform block(s) from {} file(s) as Format:1 entries",
+            a.entries, a.files
+        ),
+        None if report.is_healthy() => "workspace is healthy".to_string(),
+        None => "apply the listed fix commands, or run `turu init`".to_string(),
     };
-    let data = serde_json::to_value(&report).map_err(|e| WhisperError::new(e.to_string()))?;
+    let mut data = serde_json::to_value(&report).map_err(|e| WhisperError::new(e.to_string()))?;
+    if let (Some(a), serde_json::Value::Object(map)) = (&adopted, &mut data) {
+        map.insert(
+            "adopted".to_string(),
+            serde_json::to_value(a).map_err(|e| WhisperError::new(e.to_string()))?,
+        );
+    }
     Ok((data, warnings, Some(hint)))
 }
 

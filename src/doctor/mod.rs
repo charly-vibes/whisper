@@ -6,12 +6,14 @@
 //! lint) is the hard guarantee behind the gitignore backstop: doctor
 //! detects what `init`/`sync` self-heal and what no verb can retract.
 
+mod adopt;
 mod checks;
 mod content;
 mod leaks;
 mod managed;
 mod routing;
 
+pub use adopt::adopt_freeform;
 pub use checks::run_checks;
 pub use leaks::{leak_findings, leak_warnings};
 

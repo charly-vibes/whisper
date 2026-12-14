@@ -2,8 +2,9 @@
 //! (data, warnings, next-step-hint) triple the envelope is built from.
 
 mod admin;
+pub(crate) mod clap_errors;
 mod knowledge;
-mod support;
+pub(crate) mod support;
 
 use std::path::PathBuf;
 
@@ -86,7 +87,7 @@ fn init_arm(cli: &Cli, ctx: &Ctx) -> whisper::Result<Option<Arm>> {
 /// Admin verbs: doctor, sync, feedback, skill install.
 fn admin_arm(cli: &Cli, ctx: &Ctx) -> whisper::Result<Arm> {
     match &cli.command {
-        Commands::Doctor => admin::doctor_cmd(ctx),
+        Commands::Doctor { fix } => admin::doctor_cmd(ctx, *fix),
         Commands::Sync { file } => admin::sync(ctx, file.as_deref()),
         Commands::Feedback {
             kind,
