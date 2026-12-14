@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T20:58:28.465735780Z",
+    "generated_at": "2026-12-14T21:01:14.530868901Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-14T20:58:18Z",
+        "observed_at": "2026-12-14T21:01:09Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T20:47:22Z",
+        "observed_at": "2026-12-14T21:00:08Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -84,40 +84,6 @@
         "confirmed_at": null
       },
       {
-        "id": "whisper-e3r",
-        "title": "openspec: apply accept-stdin-marker-for-append",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-r6l",
-        "title": "openspec: apply improve-supersede-target-hints",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [
-          "whisper-e3r"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-0so",
-        "title": "turu resolve should accept scope 'all' for symmetry with recall",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [
-          "whisper-w31"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "whisper-1c5",
         "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests",
         "status": "open",
@@ -148,36 +114,6 @@
         "confirmed_at": null
       },
       {
-        "id": "whisper-8ck",
-        "title": "openspec: apply suggest-subcommands-on-unrecognized",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-bir",
-        "title": "docs: envelope purity line in skill pack + managed block",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-d7p",
-        "title": "DESIGN: adoption semantics for hand-written whisper entries",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "whisper-g6p",
         "title": "genesis: adopt missing modules — envelope, cli, config, status, aix",
         "status": "open",
@@ -188,26 +124,12 @@
         "confirmed_at": null
       },
       {
-        "id": "whisper-w31",
-        "title": "openspec: apply validate-topic-input-early",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [
-          "whisper-r6l"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-yhr",
-        "title": "turu doctor: adopt hand-written blocks into Format:1 entries",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [
-          "whisper-d7p"
-        ],
-        "age_days": 0,
+        "id": "whisper-11e",
+        "title": "openspec 1.x upgrade blocked: 4 validation failures under @fission-ai/openspec@1.14.2",
+        "status": "open",
+        "priority": 3,
+        "blocked_by": [],
+        "age_days": 59,
         "reason": null,
         "confirmed_at": null
       }
@@ -222,54 +144,6 @@
           "whisper-cyl"
         ],
         "age_days": 28,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-r6l",
-        "title": "openspec: apply improve-supersede-target-hints",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [
-          "whisper-e3r"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-0so",
-        "title": "turu resolve should accept scope 'all' for symmetry with recall",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [
-          "whisper-w31"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-w31",
-        "title": "openspec: apply validate-topic-input-early",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [
-          "whisper-r6l"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-yhr",
-        "title": "turu doctor: adopt hand-written blocks into Format:1 entries",
-        "status": "in_progress",
-        "priority": 2,
-        "blocked_by": [
-          "whisper-d7p"
-        ],
-        "age_days": 0,
         "reason": null,
         "confirmed_at": null
       }
@@ -330,6 +204,12 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
+        "committed_at": "2026-12-14T21:00:08Z",
+        "subject": "feat(turu): apply wave 2 (whisper-w31 whisper-0so whisper-e0i whisper-1c5)",
+        "outcome": null
+      },
+      {
         "sha": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
         "committed_at": "2026-12-14T20:47:22Z",
         "subject": "feat(turu): apply wave 1 (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr)",
@@ -352,12 +232,6 @@
         "committed_at": "2026-12-14T18:22:35Z",
         "subject": "chore(wai): close session — 4 friction change proposals, corrected audit baseline (whisper-r6l e3r 8ck w31 0so 43l)",
         "outcome": null
-      },
-      {
-        "sha": "d90fcf67afdfc85327cf6a3f7c36ec9ce760f449",
-        "committed_at": "2026-12-14T18:18:37Z",
-        "subject": "docs(openspec): 4 friction change proposals + corrected audit baseline",
-        "outcome": null
       }
     ],
     "health": {
@@ -375,13 +249,12 @@
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "in_flight": 2,
-        "next": 3,
-        "recent": 124
+        "next": 2,
+        "recent": 125
       }
     },
-    "head_sha": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
-    "source_hash": "922b8109f99abd8b7e4a9833d165335bf7049a4ed4888694213a1abb481cbb34",
+    "head_sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
+    "source_hash": "416e51348e05b10644dfffabd29b2e116887ca02479fd426a2fd0722bc771f79",
     "warnings": []
   },
   "warnings": [],
