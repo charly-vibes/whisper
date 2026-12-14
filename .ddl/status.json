@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-14T21:14:19.423013137+00:00",
+  "generated_at": "2026-12-14T21:15:54.348895291+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-14T21:14:18.447737702+00:00",
+        "observed_at": "2026-12-14T21:15:53.653000488+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.4.0",
@@ -33,8 +33,8 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-14T21:14:18.369855842Z",
-            "head_sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
+            "generated_at": "2026-12-14T21:15:53.615553062Z",
+            "head_sha": "25e10315269734e729c2be6612298c4de4f079f1",
             "health": {
               "basis": "signals",
               "owner": null,
@@ -178,6 +178,12 @@
             "purpose_lite": null,
             "recent": [
               {
+                "committed_at": "2026-12-14T21:15:11Z",
+                "outcome": null,
+                "sha": "25e10315269734e729c2be6612298c4de4f079f1",
+                "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)"
+              },
+              {
                 "committed_at": "2026-12-14T21:11:38Z",
                 "outcome": null,
                 "sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
@@ -200,28 +206,22 @@
                 "outcome": null,
                 "sha": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
                 "subject": "feat(turu): apply wave 1 (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr)"
-              },
-              {
-                "committed_at": "2026-12-14T18:53:31Z",
-                "outcome": null,
-                "sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
-                "subject": "chore(tracker): apply issue-review fixes (whisper-r6l whisper-e3r whisper-8ck whisper-w31 whisper-0so whisper-43l whisper-bir whisper-yhr whisper-e0i whisper-d7p)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "57ad218b4edf452b430852c77a20415cb3794468467998a0a5f534007f47ad0d",
+            "source_hash": "507a0856d13a5afeae0f34b782e686a3014f56a5a863439fa655717df3bc721a",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-14T21:14:17Z",
+                "observed_at": "2026-12-14T21:15:01Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-14T21:11:38Z",
+                "observed_at": "2026-12-14T21:15:11Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -251,7 +251,7 @@
               "applied": true,
               "omitted_counts": {
                 "next": 1,
-                "recent": 127
+                "recent": 128
               }
             },
             "warnings": []
@@ -270,7 +270,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-14T21:14:19.191482972+00:00",
+        "observed_at": "2026-12-14T21:15:54.155781177+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -434,19 +434,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-14T21:14:19.201842461+00:00",
+        "observed_at": "2026-12-14T21:15:54.167809320+00:00",
         "staleness": "fresh",
         "payload": {
-          "ahead": 1,
+          "ahead": 2,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 12,
+          "dirty_files": 11,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-14T21:14:19.423000634+00:00",
+        "observed_at": "2026-12-14T21:15:54.348888859+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,

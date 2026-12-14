@@ -3,6 +3,17 @@
 use std::path::PathBuf;
 use whisper::config::{GlobalConfig, expand_tilde, find_repo_config, global_path, load};
 
+/// Env mutations must hold this lock: the tests below run in parallel
+/// threads and `global_path`/`load` read the same vars concurrently.
+static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+/// Hold while mutating env vars: `global_path`/`load` read them concurrently.
+fn env_guard() -> std::sync::MutexGuard<'static, ()> {
+    ENV_LOCK
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 /// Test-only unwrapping with a clear message (pretender counts bare
 /// unwrap and expect calls; route through this instead).
 trait Uw<T> {
@@ -27,6 +38,7 @@ impl<T> Uw<T> for std::option::Option<T> {
 
 #[test]
 fn tilde_expansion_uses_home() {
+    let _env = env_guard();
     unsafe { std::env::set_var("HOME", "/tmp/fake-home") };
     assert_eq!(
         expand_tilde("~/.whisper"),
@@ -37,6 +49,7 @@ fn tilde_expansion_uses_home() {
 
 #[test]
 fn global_path_respects_xdg() {
+    let _env = env_guard();
     unsafe { std::env::set_var("XDG_CONFIG_HOME", "/tmp/xdg") };
     assert_eq!(global_path(), PathBuf::from("/tmp/xdg/whisper/config.toml"));
     unsafe { std::env::remove_var("XDG_CONFIG_HOME") };
@@ -58,6 +71,7 @@ repos = ["cv/charly-vibes/whisper"]
 
 #[test]
 fn relative_repo_workspace_root_anchors_to_config_dir() {
+    let _env = env_guard();
     // GH #1: a repo-private relative workspace_root must resolve against
     // the directory containing the config, not the process cwd — so a
     // turu call from a nested subdir never materializes a stray
@@ -79,6 +93,7 @@ fn relative_repo_workspace_root_anchors_to_config_dir() {
 
 #[test]
 fn repo_config_found_in_a_parent_dir() {
+    let _env = env_guard();
     // Deployed scenario config-precedence/config-found-in-a-parent:
     // a call from `<repo>/src/module` applies the config at `<repo>/`.
     let tmp = tempfile::tempdir().uw();
@@ -98,6 +113,7 @@ fn repo_config_found_in_a_parent_dir() {
 
 #[test]
 fn nested_config_shadows_the_repo_root() {
+    let _env = env_guard();
     // Deployed scenario config-precedence/nested-config-shadows-the-repo-root:
     // the first config found walking up wins; the repo root's config is
     // not consulted for that invocation.
@@ -125,6 +141,7 @@ fn nested_config_shadows_the_repo_root() {
 
 #[test]
 fn fresh_machine_defaults_to_the_global_store() {
+    let _env = env_guard();
     // Deployed scenario config-precedence/fresh-machine: no config files
     // anywhere → scopes resolve under the default workspace root.
     let tmp = tempfile::tempdir().uw();
@@ -140,6 +157,7 @@ fn fresh_machine_defaults_to_the_global_store() {
 
 #[test]
 fn repo_group_not_defined_is_error() {
+    let _env = env_guard();
     let tmp = tempfile::tempdir().uw();
     let repo = tmp.path().join("repo");
     std::fs::create_dir_all(repo.join(".whisper")).uw();

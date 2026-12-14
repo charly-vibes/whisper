@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T21:14:18.349090658Z",
+    "generated_at": "2026-12-14T21:15:53.594614190Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-14T21:14:17Z",
+        "observed_at": "2026-12-14T21:15:01Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T21:11:38Z",
+        "observed_at": "2026-12-14T21:15:11Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -194,6 +194,12 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "25e10315269734e729c2be6612298c4de4f079f1",
+        "committed_at": "2026-12-14T21:15:11Z",
+        "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)",
+        "outcome": null
+      },
+      {
         "sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
         "committed_at": "2026-12-14T21:11:38Z",
         "subject": "fix(turu): review findings — payload-drop warning, unreadable-config warning, supersedes doc bullet (whisper-e3r whisper-e0i whisper-r6l)",
@@ -216,12 +222,6 @@
         "committed_at": "2026-12-14T20:47:22Z",
         "subject": "feat(turu): apply wave 1 (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr)",
         "outcome": null
-      },
-      {
-        "sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
-        "committed_at": "2026-12-14T18:53:31Z",
-        "subject": "chore(tracker): apply issue-review fixes (whisper-r6l whisper-e3r whisper-8ck whisper-w31 whisper-0so whisper-43l whisper-bir whisper-yhr whisper-e0i whisper-d7p)",
-        "outcome": null
       }
     ],
     "health": {
@@ -240,11 +240,11 @@
       "applied": true,
       "omitted_counts": {
         "next": 1,
-        "recent": 127
+        "recent": 128
       }
     },
-    "head_sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
-    "source_hash": "57ad218b4edf452b430852c77a20415cb3794468467998a0a5f534007f47ad0d",
+    "head_sha": "25e10315269734e729c2be6612298c4de4f079f1",
+    "source_hash": "507a0856d13a5afeae0f34b782e686a3014f56a5a863439fa655717df3bc721a",
     "warnings": []
   },
   "warnings": [],
