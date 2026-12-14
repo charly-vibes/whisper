@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-14T22:42:57.830148449+00:00",
+  "generated_at": "2026-12-14T23:17:52.694378740+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-14T22:42:57.179012691+00:00",
+        "observed_at": "2026-12-14T23:17:51.978568019+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.5.0",
@@ -33,16 +33,16 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-14T22:42:57.021138289Z",
-            "head_sha": "d1d4f250d4d26fdc35c9b992b143fa0307369c14",
+            "generated_at": "2026-12-14T23:17:51.820448334Z",
+            "head_sha": "301e4979365ca6de0f5a4a8bd3b312c33179abd5",
             "health": {
               "basis": "signals",
               "owner": null,
-              "reason": "orphan_commits: 4 commits in the 14-day window link no tracker id or open work-item path: 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))",
+              "reason": "orphan_commits: 5 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))",
               "signals": [
                 {
                   "kind": "orphan_commits",
-                  "reason": "4 commits in the 14-day window link no tracker id or open work-item path: 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+                  "reason": "5 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
                 }
               ],
               "status": "amber"
@@ -178,6 +178,12 @@
             "purpose_lite": null,
             "recent": [
               {
+                "committed_at": "2026-12-14T23:04:57Z",
+                "outcome": null,
+                "sha": "301e4979365ca6de0f5a4a8bd3b312c33179abd5",
+                "subject": "release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints"
+              },
+              {
                 "committed_at": "2026-12-14T21:16:04Z",
                 "outcome": null,
                 "sha": "d1d4f250d4d26fdc35c9b992b143fa0307369c14",
@@ -200,16 +206,10 @@
                 "outcome": null,
                 "sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
                 "subject": "chore(tracker): close all applied audit tickets with sha evidence (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr whisper-d7p whisper-w31 whisper-0so whisper-e0i)"
-              },
-              {
-                "committed_at": "2026-12-14T21:00:08Z",
-                "outcome": null,
-                "sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
-                "subject": "feat(turu): apply wave 2 (whisper-w31 whisper-0so whisper-e0i whisper-1c5)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "7a7b69eeb8e6b971785107eb4fdb9a82de6cf02b2ed2bb85eb9884bea9603996",
+            "source_hash": "6eb5d4d6d349e5bf3d08165ca0fcab7f8c23fe18c613fbb582b413a1dac4c06c",
             "sources": [
               {
                 "detail": null,
@@ -221,7 +221,7 @@
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-14T21:16:04Z",
+                "observed_at": "2026-12-14T23:04:57Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -251,7 +251,7 @@
               "applied": true,
               "omitted_counts": {
                 "next": 1,
-                "recent": 129
+                "recent": 130
               }
             },
             "warnings": []
@@ -270,7 +270,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-14T22:42:57.661672989+00:00",
+        "observed_at": "2026-12-14T23:17:52.521685858+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -434,19 +434,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-14T22:42:57.669196791+00:00",
+        "observed_at": "2026-12-14T23:17:52.533500019+00:00",
         "staleness": "fresh",
         "payload": {
           "ahead": 0,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 13,
+          "dirty_files": 10,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-14T22:42:57.830142418+00:00",
+        "observed_at": "2026-12-14T23:17:52.694370064+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,

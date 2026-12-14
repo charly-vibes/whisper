@@ -6,7 +6,7 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T22:42:56.939579936Z",
+    "generated_at": "2026-12-14T23:17:51.740169962Z",
     "sources": [
       {
         "name": "beads",
@@ -18,7 +18,7 @@
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T21:16:04Z",
+        "observed_at": "2026-12-14T23:04:57Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -194,6 +194,12 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "301e4979365ca6de0f5a4a8bd3b312c33179abd5",
+        "committed_at": "2026-12-14T23:04:57Z",
+        "subject": "release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints",
+        "outcome": null
+      },
+      {
         "sha": "d1d4f250d4d26fdc35c9b992b143fa0307369c14",
         "committed_at": "2026-12-14T21:16:04Z",
         "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)",
@@ -216,12 +222,6 @@
         "committed_at": "2026-12-14T21:01:23Z",
         "subject": "chore(tracker): close all applied audit tickets with sha evidence (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr whisper-d7p whisper-w31 whisper-0so whisper-e0i)",
         "outcome": null
-      },
-      {
-        "sha": "e5f7140ab6c047c9264021e66aa33fc40523b93b",
-        "committed_at": "2026-12-14T21:00:08Z",
-        "subject": "feat(turu): apply wave 2 (whisper-w31 whisper-0so whisper-e0i whisper-1c5)",
-        "outcome": null
       }
     ],
     "health": {
@@ -230,21 +230,21 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "4 commits in the 14-day window link no tracker id or open work-item path: 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+          "reason": "5 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 4 commits in the 14-day window link no tracker id or open work-item path: 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+      "reason": "orphan_commits: 5 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
         "next": 1,
-        "recent": 129
+        "recent": 130
       }
     },
-    "head_sha": "d1d4f250d4d26fdc35c9b992b143fa0307369c14",
-    "source_hash": "7a7b69eeb8e6b971785107eb4fdb9a82de6cf02b2ed2bb85eb9884bea9603996",
+    "head_sha": "301e4979365ca6de0f5a4a8bd3b312c33179abd5",
+    "source_hash": "6eb5d4d6d349e5bf3d08165ca0fcab7f8c23fe18c613fbb582b413a1dac4c06c",
     "warnings": []
   },
   "warnings": [],
