@@ -5,28 +5,28 @@
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-12-03",
-    "generated_at": "2026-12-03T21:44:05.898049638Z",
+    "as_of": "2026-12-14",
+    "generated_at": "2026-12-14T18:18:08.199079631Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-11-27T16:55:11Z",
+        "observed_at": "2026-12-14T18:12:41Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-03T19:23:07Z",
-        "staleness": "fresh",
+        "observed_at": "2026-12-03T21:44:09Z",
+        "staleness": "stale",
         "detail": null
       },
       {
         "name": "openspec",
         "status": "present",
-        "observed_at": "2026-11-18T14:49:17.872958491Z",
-        "staleness": "stale",
+        "observed_at": "2026-12-14T18:13:47.936885232Z",
+        "staleness": "fresh",
         "detail": null
       },
       {
@@ -57,7 +57,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 28,
         "reason": null,
         "confirmed_at": null
       },
@@ -69,7 +69,7 @@
         "blocked_by": [
           "whisper-cyl"
         ],
-        "age_days": 17,
+        "age_days": 28,
         "reason": null,
         "confirmed_at": null
       },
@@ -79,7 +79,57 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 28,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-0so",
+        "title": "turu resolve should accept scope 'all' for symmetry with recall",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-29f",
+        "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-43l",
+        "title": "upstream genesis-vibes: flattened doc comments leak into every --help",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-8ck",
+        "title": "openspec: apply suggest-subcommands-on-unrecognized",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-e3r",
+        "title": "openspec: apply accept-stdin-marker-for-append",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
         "reason": null,
         "confirmed_at": null
       },
@@ -89,7 +139,27 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 6,
+        "age_days": 17,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-r6l",
+        "title": "openspec: apply improve-supersede-target-hints",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-w31",
+        "title": "openspec: apply validate-topic-input-early",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
         "reason": null,
         "confirmed_at": null
       },
@@ -99,7 +169,7 @@
         "status": "open",
         "priority": 3,
         "blocked_by": [],
-        "age_days": 48,
+        "age_days": 59,
         "reason": null,
         "confirmed_at": null
       }
@@ -113,7 +183,7 @@
         "blocked_by": [
           "whisper-cyl"
         ],
-        "age_days": 17,
+        "age_days": 28,
         "reason": null,
         "confirmed_at": null
       }
@@ -125,7 +195,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 28,
         "reason": null,
         "confirmed_at": null
       },
@@ -135,27 +205,37 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 28,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "whisper-g6p",
-        "title": "genesis: adopt missing modules — envelope, cli, config, status, aix",
+        "id": "whisper-0so",
+        "title": "turu resolve should accept scope 'all' for symmetry with recall",
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 6,
+        "age_days": 0,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "whisper-11e",
-        "title": "openspec 1.x upgrade blocked: 4 validation failures under @fission-ai/openspec@1.14.2",
+        "id": "whisper-29f",
+        "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)",
         "status": "open",
-        "priority": 3,
+        "priority": 2,
         "blocked_by": [],
-        "age_days": 48,
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-43l",
+        "title": "upstream genesis-vibes: flattened doc comments leak into every --help",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
         "reason": null,
         "confirmed_at": null
       }
@@ -163,6 +243,12 @@
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "fcd9e43255ee594bc2308f104b8b9c34f181354a",
+        "committed_at": "2026-12-03T21:44:09Z",
+        "subject": "deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write)",
+        "outcome": null
+      },
       {
         "sha": "a4bcd4848d03d0199de4cceba5223a56846003f8",
         "committed_at": "2026-12-03T19:23:07Z",
@@ -186,12 +272,6 @@
         "committed_at": "2026-11-27T17:56:39Z",
         "subject": "refactor: adopt genesis 0.15 — workspace queries onto genesis::git (genesis-jxg.3, genesis-tpf.6)",
         "outcome": null
-      },
-      {
-        "sha": "5e99fc798ff4c6185e9a622fc11758a62b8d0658",
-        "committed_at": "2026-11-18T21:12:09Z",
-        "subject": "chore: dogfood podras — managed block, curation scaffold, committed brief",
-        "outcome": null
       }
     ],
     "health": {
@@ -200,20 +280,25 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "4 commits in the 14-day window link no tracker id or open work-item path: 9c2006e94e0aeaa3e0cfe2b2ddfdee1d52e7bd40 (feat(release): attach wild contract bundle to releases (bd wild-l04)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); cb9cb1e8d296b4d954204b1250a25f8502135d60 (refactor: adopt genesis 0.15 — workspace queries onto genesis::git (genesis-jxg.3, genesis-tpf.6)); e2f3c143e904adf92ece5c9b830601e1fce4f5ac (chore(gate): adopt pre-existing findings into pretender ledger (fleet pretender 0.13.0 metric fix))"
+          "reason": "2 commits in the 14-day window link no tracker id or open work-item path: a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+        },
+        {
+          "kind": "spec_change_without_bead",
+          "reason": "openspec changes link no tracker id: `accept-stdin-marker-for-append` changed 0 days ago, `improve-supersede-target-hints` changed 0 days ago, `suggest-subcommands-on-unrecognized` changed 0 days ago, `validate-topic-input-early` changed 0 days ago"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 4 commits in the 14-day window link no tracker id or open work-item path: 9c2006e94e0aeaa3e0cfe2b2ddfdee1d52e7bd40 (feat(release): attach wild contract bundle to releases (bd wild-l04)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); cb9cb1e8d296b4d954204b1250a25f8502135d60 (refactor: adopt genesis 0.15 — workspace queries onto genesis::git (genesis-jxg.3, genesis-tpf.6)); e2f3c143e904adf92ece5c9b830601e1fce4f5ac (chore(gate): adopt pre-existing findings into pretender ledger (fleet pretender 0.13.0 metric fix))"
+      "reason": "orphan_commits: 2 commits in the 14-day window link no tracker id or open work-item path: a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write)); spec_change_without_bead: openspec changes link no tracker id: `accept-stdin-marker-for-append` changed 0 days ago, `improve-supersede-target-hints` changed 0 days ago, `suggest-subcommands-on-unrecognized` changed 0 days ago, `validate-topic-input-early` changed 0 days ago"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "recent": 118
+        "next": 6,
+        "recent": 119
       }
     },
-    "head_sha": "a4bcd4848d03d0199de4cceba5223a56846003f8",
-    "source_hash": "ae1a3eec30ba13d6e2ff4552c05e04a8e84ffb86a5d70aa47d99b9f189dc6fd4",
+    "head_sha": "fcd9e43255ee594bc2308f104b8b9c34f181354a",
+    "source_hash": "87510d5b576fe2d6379065e019ae566c962fc88b8d8db23a5f55790d808c5f2f",
     "warnings": []
   },
   "warnings": [],

@@ -1,0 +1,630 @@
+{
+  "ok": true,
+  "envelope_version": "0.1",
+  "schema_version": "repo-status.v1",
+  "generated_at": "2026-12-14T18:18:08.993151072+00:00",
+  "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
+  "data": {
+    "feeds": [
+      {
+        "name": "podras",
+        "observed_at": "2026-12-14T18:18:08.318251035+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "cli_version": "0.4.0",
+          "data": {
+            "as_of": "2026-12-14",
+            "blocked": [
+              {
+                "age_days": 28,
+                "blocked_by": [
+                  "whisper-cyl"
+                ],
+                "confirmed_at": null,
+                "id": "whisper-7u5",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Implement Hegel property tests"
+              }
+            ],
+            "curation": {
+              "confirmed_at": null,
+              "updated_at": "2026-11-18T21:12:09.047748660Z"
+            },
+            "focus": [],
+            "generated_at": "2026-12-14T18:18:08.240897030Z",
+            "head_sha": "fcd9e43255ee594bc2308f104b8b9c34f181354a",
+            "health": {
+              "basis": "signals",
+              "owner": null,
+              "reason": "orphan_commits: 2 commits in the 14-day window link no tracker id or open work-item path: a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write)); spec_change_without_bead: openspec changes link no tracker id: `accept-stdin-marker-for-append` changed 0 days ago, `improve-supersede-target-hints` changed 0 days ago, `suggest-subcommands-on-unrecognized` changed 0 days ago, `validate-topic-input-early` changed 0 days ago",
+              "signals": [
+                {
+                  "kind": "orphan_commits",
+                  "reason": "2 commits in the 14-day window link no tracker id or open work-item path: a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+                },
+                {
+                  "kind": "spec_change_without_bead",
+                  "reason": "openspec changes link no tracker id: `accept-stdin-marker-for-append` changed 0 days ago, `improve-supersede-target-hints` changed 0 days ago, `suggest-subcommands-on-unrecognized` changed 0 days ago, `validate-topic-input-early` changed 0 days ago"
+                }
+              ],
+              "status": "amber"
+            },
+            "in_flight": [
+              {
+                "age_days": 28,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-6p2",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "docs: apply README front-door standard v0.4 (§5.1)"
+              },
+              {
+                "age_days": 28,
+                "blocked_by": [
+                  "whisper-cyl"
+                ],
+                "confirmed_at": null,
+                "id": "whisper-7u5",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Implement Hegel property tests"
+              },
+              {
+                "age_days": 28,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-cyl",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Research: Hegel property-based testing plan (antithesis-research)"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-0so",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "turu resolve should accept scope 'all' for symmetry with recall"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-29f",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-43l",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "upstream genesis-vibes: flattened doc comments leak into every --help"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-8ck",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "openspec: apply suggest-subcommands-on-unrecognized"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-e3r",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "openspec: apply accept-stdin-marker-for-append"
+              },
+              {
+                "age_days": 17,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-g6p",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "genesis: adopt missing modules — envelope, cli, config, status, aix"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-r6l",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "openspec: apply improve-supersede-target-hints"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-w31",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "openspec: apply validate-topic-input-early"
+              },
+              {
+                "age_days": 59,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-11e",
+                "priority": 3,
+                "reason": null,
+                "status": "open",
+                "title": "openspec 1.x upgrade blocked: 4 validation failures under @fission-ai/openspec@1.14.2"
+              }
+            ],
+            "needs_retriage": [],
+            "next": [
+              {
+                "age_days": 28,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-6p2",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "docs: apply README front-door standard v0.4 (§5.1)"
+              },
+              {
+                "age_days": 28,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-cyl",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Research: Hegel property-based testing plan (antithesis-research)"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-0so",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "turu resolve should accept scope 'all' for symmetry with recall"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-29f",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-43l",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "upstream genesis-vibes: flattened doc comments leak into every --help"
+              }
+            ],
+            "parked": [],
+            "purpose_lite": null,
+            "recent": [
+              {
+                "committed_at": "2026-12-03T21:44:09Z",
+                "outcome": null,
+                "sha": "fcd9e43255ee594bc2308f104b8b9c34f181354a",
+                "subject": "deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write)"
+              },
+              {
+                "committed_at": "2026-12-03T19:23:07Z",
+                "outcome": null,
+                "sha": "a4bcd4848d03d0199de4cceba5223a56846003f8",
+                "subject": "chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)"
+              },
+              {
+                "committed_at": "2026-11-27T22:31:50Z",
+                "outcome": null,
+                "sha": "9c2006e94e0aeaa3e0cfe2b2ddfdee1d52e7bd40",
+                "subject": "feat(release): attach wild contract bundle to releases (bd wild-l04)"
+              },
+              {
+                "committed_at": "2026-11-27T18:55:47Z",
+                "outcome": null,
+                "sha": "e2f3c143e904adf92ece5c9b830601e1fce4f5ac",
+                "subject": "chore(gate): adopt pre-existing findings into pretender ledger (fleet pretender 0.13.0 metric fix)"
+              },
+              {
+                "committed_at": "2026-11-27T17:56:39Z",
+                "outcome": null,
+                "sha": "cb9cb1e8d296b4d954204b1250a25f8502135d60",
+                "subject": "refactor: adopt genesis 0.15 — workspace queries onto genesis::git (genesis-jxg.3, genesis-tpf.6)"
+              }
+            ],
+            "schema_version": "brief.v1",
+            "source_hash": "87510d5b576fe2d6379065e019ae566c962fc88b8d8db23a5f55790d808c5f2f",
+            "sources": [
+              {
+                "detail": null,
+                "name": "beads",
+                "observed_at": "2026-12-14T18:12:41Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "git",
+                "observed_at": "2026-12-03T21:44:09Z",
+                "staleness": "stale",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "openspec",
+                "observed_at": "2026-12-14T18:13:47.936885232Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "whisper",
+                "observed_at": "2026-10-15T14:38:02Z",
+                "staleness": "stale",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "curation",
+                "observed_at": "2026-11-18T21:12:09.047748660Z",
+                "staleness": "stale",
+                "status": "present"
+              }
+            ],
+            "truncation": {
+              "applied": true,
+              "omitted_counts": {
+                "next": 6,
+                "recent": 119
+              }
+            },
+            "warnings": []
+          },
+          "envelope_kind": "ok",
+          "envelope_version": "0.1",
+          "hints": [],
+          "meta": {
+            "duration_ms": 0,
+            "request_id": null,
+            "tx": null
+          },
+          "ok": true,
+          "warnings": []
+        }
+      },
+      {
+        "name": "bd",
+        "observed_at": "2026-12-14T18:18:08.801551604+00:00",
+        "staleness": "fresh",
+        "payload": [
+          {
+            "acceptance_criteria": "Approved properties implemented as deterministic, isolated tests; cargo test passes; existing proptest suite and product behavior unchanged; .hegel/ ignored; build/runtime recorded in the ticket; any discovered bugs have separate bug tickets.",
+            "comment_count": 0,
+            "created_at": "2026-11-16T21:31:33Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-16T21:31:33Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "whisper-cyl",
+                "issue_id": "whisper-7u5",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "Follow the research ticket. Add hegeltest = \"=0.52.7\" with features = [\"static-engine\"] as a dev-dependency and .hegel/ to .gitignore. Implement the approved in-process bundle/append properties. Triage predicted failures as bugs first; do not encode current lossy behavior as the invariant.",
+            "id": "whisper-7u5",
+            "issue_type": "feature",
+            "owner": "charly.vibes@proton.me",
+            "priority": 1,
+            "status": "open",
+            "title": "Implement Hegel property tests",
+            "updated_at": "2026-11-16T21:31:33Z"
+          },
+          {
+            "acceptance_criteria": "Scratchbook artifacts exist with per-property evidence; each property has an invariant, check mode, seam/generator plan, and predicted red/green status; the recommendation states whether/how to use Hegel in this repo; no production code or test changes in this ticket.",
+            "comment_count": 0,
+            "created_at": "2026-11-16T21:31:32Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 1,
+            "description": "Run the Antithesis research skill (antithesis-research) on this repo. Scope: the Markdown entry format, bundle pack/unpack, append normalization, and config precedence.\n\nBaseline candidates: (1) bundle repack fixpoint, (2) unpack is extend-only and idempotent, (3) append is idempotent under normalization, (4) config precedence/round-trip. Predicted failures include interior blank lines, marker literals, and whitespace-only text.\n\nDeliverable: antithesis/scratchbook artifacts in this repo; per property: invariant, check mode (tempdir, no git), seam, generator sketch, predicted red/green.",
+            "id": "whisper-cyl",
+            "issue_type": "spike",
+            "notes": "Method: run the antithesis-research skill from https://github.com/antithesishq/antithesis-skills (read the skill before starting). Engine under evaluation: https://hegel.dev/ (crate hegeltest 0.52.7). Suite evaluation and property baseline: reports/hegel-eval-2026-11-16/README.md and antithesis/scratchbook/property-catalog.md in the charly superproject.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 1,
+            "status": "open",
+            "title": "Research: Hegel property-based testing plan (antithesis-research)",
+            "updated_at": "2026-11-16T21:33:18Z"
+          },
+          {
+            "acceptance_criteria": "README contains `## When to use` (named alternative or explicit \"no sibling\"), `## Quick start` with an expected result, and a FAQ/troubleshooting link. `docs/src/faq.md` or `docs/src/troubleshooting.md` exists and is linked. `rg -n \"^## (When to use|Quick start|FAQ)\" README.md` exits 0; the repo link check exits 0; every documented command exists in `--help`; `just ci` stays green.",
+            "comment_count": 0,
+            "created_at": "2026-11-16T00:21:40Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Standard (authoritative, mandatory (ddl-managed)): https://github.com/charly-vibes/dulce-de-leche/blob/main/docs/standardization.md#51-readme-front-door-contract\n\nAudit (2026-11-15): 5/10. Capability list without a first-run sequence.\n\nRepo-specific gaps:\n- No `init → key → append → recall` walkthrough with expected output.\n- No when-to-use vs `wai` (project context) or `incitaciones` (skills).\n- No FAQ for scope precedence, the private zone, or the `turu sync` managed block.\n\nRequired changes:\n- [ ] Add `## When to use` with use bullets, 'use <sibling> instead' bullets, and the assumption the tool makes.\n- [ ] Make `## Quick start` install → first meaningful command → expected output.\n- [ ] Ensure `docs/src/faq.md` or `docs/src/troubleshooting.md` exists and link it from the README first screen (an inline README-only FAQ does not satisfy §5.1).\n- [ ] Move repository-development recipes (`just …`, build-from-source) to `## Development`.\n- [ ] Fix broken relative README links (if any).\n- [ ] Add the first-run sequence with a real output envelope and the private-zone warning.\n\n\n\nContext: fleet README audit 2026-11-15 (45 repos); umbrella epic `charly-o1j`.\n\n## Sibling alternatives\n`wai` for project context and decisions, `incitaciones` for skills, plain Markdown notes if routing is not needed.\n\n## Scope notes\nFAQ requirement: §5.1 requires `docs/src/faq.md` or `docs/src/troubleshooting.md`; an inline README-only FAQ does not close it.\n\n## Acceptance (Meter)\nREADME contains `## When to use` (named alternative or explicit \"no sibling\"), `## Quick start` with an expected result, and a FAQ/troubleshooting link. `docs/src/faq.md` or `docs/src/troubleshooting.md` exists and is linked. `rg -n \"^## (When to use|Quick start|FAQ)\" README.md` exits 0; the repo link check exits 0; every documented command exists in `--help`; `just ci` stays green.\n\n## Anti-goals\nAnti-goals: do not change tool behavior; do not invent commands, flags, or features; do not delete or weaken existing docs or gates; do not rewrite unrelated sections; do not claim unavailable functionality. Do not replace the required docs FAQ/troubleshooting page with an inline README-only FAQ.",
+            "design": "Anti-goals: do not change tool behavior; do not invent commands, flags, or features; do not delete or weaken existing docs or gates; do not rewrite unrelated sections; do not claim unavailable functionality. Do not replace the required docs FAQ/troubleshooting page with an inline README-only FAQ.",
+            "id": "whisper-6p2",
+            "issue_type": "task",
+            "labels": [
+              "complexity:m",
+              "design",
+              "docs",
+              "readme",
+              "standard"
+            ],
+            "metadata": {
+              "base_commit": "ab2db07ea3b0df57558b7494508dbaca79e96c55",
+              "files": [
+                "README.md",
+                "docs/src/getting-started.md",
+                "docs/src/faq.md"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 1,
+            "status": "open",
+            "title": "docs: apply README front-door standard v0.4 (§5.1)",
+            "updated_at": "2026-11-16T11:53:05Z"
+          },
+          {
+            "acceptance_criteria": "turu --help shows no internal genesis doc-comment text; upstream PR merged or vendored patch",
+            "comment_count": 0,
+            "created_at": "2026-12-14T18:12:41Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "genesis-vibes-0.17.0 src/guide/format.rs:19 and guide/verbosity.rs:91 internal doc comments ('Clap-derivable args struct...') render at the top of turu/turututu/whisper --help. 166 in-window help-read round trips all ingest the jargon. Fix upstream (rewrite doc comments as user-facing or #[doc(hidden)] the flatten structs); track here + file upstream issue/PR.",
+            "id": "whisper-43l",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "upstream genesis-vibes: flattened doc comments leak into every --help",
+            "updated_at": "2026-12-14T18:12:41Z"
+          },
+          {
+            "acceptance_criteria": "turu resolve all --json returns paths for all scopes; help lists consistent scope vocabulary",
+            "comment_count": 0,
+            "created_at": "2026-12-14T18:12:40Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "recall accepts 'all'; resolve rejects it (src/workspace/scope.rs:39) — agents guess 'resolve all' and fail (pre-window 1 event; 0 in-window). Small polish; also fix the resolve/recall scope-list drift in help text.",
+            "id": "whisper-0so",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "turu resolve should accept scope 'all' for symmetry with recall",
+            "updated_at": "2026-12-14T18:12:40Z"
+          },
+          {
+            "acceptance_criteria": "openspec apply completes; timeout falsifier exits 1 not 124; just test/lint green",
+            "comment_count": 0,
+            "created_at": "2026-12-14T18:12:40Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Hoist validate_topic before collect_text: invalid topic fails without consuming stdin (3 in-window events incl. blocking-stdin hang risk). No auto-slugify. Change: openspec/changes/validate-topic-input-early (validated strict)",
+            "id": "whisper-w31",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "openspec: apply validate-topic-input-early",
+            "updated_at": "2026-12-14T18:12:40Z"
+          },
+          {
+            "acceptance_criteria": "openspec apply completes; turu remember suggests append; json parse errors machine-readable",
+            "comment_count": 0,
+            "created_at": "2026-12-14T18:12:39Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Did-you-mean via data-driven synonym table at error time (NO aliases — user decision); clap parse errors wrapped in genesis envelope under --json. Change: openspec/changes/suggest-subcommands-on-unrecognized (validated strict)",
+            "id": "whisper-8ck",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "openspec: apply suggest-subcommands-on-unrecognized",
+            "updated_at": "2026-12-14T18:12:39Z"
+          },
+          {
+            "acceptance_criteria": "openspec apply completes; audit one-liners succeed; json stdout clean",
+            "comment_count": 0,
+            "created_at": "2026-12-14T18:12:39Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "turu append <scope> - reads stdin; piped auto-read; TTY never blocks. Kills 12 in-window cat>> bypasses and the '-' clap failures. Change: openspec/changes/accept-stdin-marker-for-append (validated strict)",
+            "id": "whisper-e3r",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "openspec: apply accept-stdin-marker-for-append",
+            "updated_at": "2026-12-14T18:12:39Z"
+          },
+          {
+            "acceptance_criteria": "openspec apply completes; hint lists live ids on miss; just test/lint green",
+            "comment_count": 0,
+            "created_at": "2026-12-14T18:12:38Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Dynamic supersedes-miss hint listing live in-scope entry ids + id-shape sentence. Top in-window error class (8 events, 7 projects). Change: openspec/changes/improve-supersede-target-hints (validated strict)",
+            "id": "whisper-r6l",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "openspec: apply improve-supersede-target-hints",
+            "updated_at": "2026-12-14T18:12:38Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-14T15:47:18Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Native `.ddl/<tool>/` state lookup, upstream of dulce-de-leche ticket DDL-5e98.3.8 (epic DDL-5e98 \"dulce-de-leche\").\n\n## Lookup contract\nIn this tool's genesis-based config resolution, add one lookup step, in order:\n1. `TURU_DIR` environment variable (explicit override);\n2. `.ddl/<tool>/` (the new relocated location);\n3. legacy location — still honoured, but emit a warning when used.\n\n## Background\nThe ddl fleet relocation (dulce-de-leche epic DDL-5e98, change `relocate-tool-state-into-dot-ddl`, decision D1) moves each owned tool's state files from its legacy root directory into `.ddl/<tool>/`, committed as real tracked files. After relocation this tool must find its state at the new path natively — no symlinks and no ddl-mediated `--dir` flags (agents and hooks invoke the tool directly).\n\nThis tool ships native lookup; its release then raises the relocation floor in ddl's tool registry (`MANAGED_TOOLS`), which lets repositories relocate this tool's state.\n",
+            "estimated_minutes": 60,
+            "id": "whisper-29f",
+            "issue_type": "task",
+            "labels": [
+              "ddl-5e98",
+              "upstream"
+            ],
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)",
+            "updated_at": "2026-12-14T15:47:18Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-27T16:55:11Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Source: openspec change add-fleet-adoption-plan in genesis (ticket genesis-svt, fleet lane of the Rule-of-5 fleet-adoption review). Acceptance bar and paths below.\nwhisper is a partial adopter (genesis-vibes 0.13.1). Fill the missing modules: envelope, cli, config, status, aix. (feedback and doctor are already wired — see closed whisper-1ug / whisper-e6t.) Acceptance: additive per module; no existing behavior changes.",
+            "external_ref": "genesis-svt",
+            "id": "whisper-g6p",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "genesis: adopt missing modules — envelope, cli, config, status, aix",
+            "updated_at": "2026-11-27T16:55:11Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-10-16T14:37:10Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Sweep (2026-10-16): `openspec validate --all --strict` with @fission-ai/openspec@1.14.2 (latest) fails where the globally-installed 0.19.0 passes — the org-wide upgrade to openspec 1.x is blocked on this repo's corpus.\n\n**Status:** Totals: 5 passed, 4 failed (9 items) (0.19 passes)\n**Failing items:** change/add-entry-model,[ERROR] knowledge-append/spec.md: MODIFIED \"Append creates then extends\" omits scenario(s) the current spec still has: \"Empty input rejected\". The modified block has 2 scenarios; the current spec has 3 scenarios. It adds none. Copy the omitted scenarios into the MODIFIED block (a MODIFIED requirement replaces the whole block, so archive refuses to drop them).,spec/shared-store,spec/workspace-maintenance,spec/workspace-routing\n**Failure classes:** placeholder-Purpose delta-omits-scenarios long-requirement-text\n\nContext: global install is `npm -g @fission-ai/openspec` under linuxbrew (shared by every repo). Full 35-repo sweep + failure-class taxonomy in `~/.whisper/repos/cv:charly-vibes/env.md` (openspec section). 1.14.2 also still has the TTY spinner flood (Fission-AI/OpenSpec#2106) — run validate piped or with `--no-interactive`.\n\n**Acceptance:**\n- [ ] Corpus passes `openspec validate --all --strict` under 1.14.2 with the same item set as 0.19.0\n- [ ] 0.19.0 keeps passing meanwhile (global install is still 0.19.0)\n- [ ] Any gate invoking openspec carries --no-interactive (TTY spinner flood)\n",
+            "id": "whisper-11e",
+            "issue_type": "task",
+            "labels": [
+              "openspec-upgrade"
+            ],
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "open",
+            "title": "openspec 1.x upgrade blocked: 4 validation failures under @fission-ai/openspec@1.14.2",
+            "updated_at": "2026-10-16T14:37:10Z"
+          }
+        ]
+      },
+      {
+        "name": "git",
+        "observed_at": "2026-12-14T18:18:08.811788562+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "ahead": 0,
+          "behind": 0,
+          "branch": "main",
+          "dirty_files": 18,
+          "upstream_detail": null
+        }
+      },
+      {
+        "name": "openspec",
+        "observed_at": "2026-12-14T18:18:08.993142586+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "active_changes": 7,
+          "changes": [
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-12-14T18:13:47.937Z",
+              "name": "validate-topic-input-early",
+              "status": "in-progress",
+              "totalTasks": 10
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-12-14T18:13:47.935Z",
+              "name": "suggest-subcommands-on-unrecognized",
+              "status": "in-progress",
+              "totalTasks": 12
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-12-14T18:13:47.934Z",
+              "name": "accept-stdin-marker-for-append",
+              "status": "in-progress",
+              "totalTasks": 10
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-12-14T18:13:47.932Z",
+              "name": "improve-supersede-target-hints",
+              "status": "in-progress",
+              "totalTasks": 9
+            },
+            {
+              "completedTasks": 11,
+              "lastModified": "2026-11-18T14:49:17.873Z",
+              "name": "add-entry-model",
+              "status": "complete",
+              "totalTasks": 11
+            },
+            {
+              "completedTasks": 10,
+              "lastModified": "2026-09-15T20:32:54.559Z",
+              "name": "add-recall-serving",
+              "status": "complete",
+              "totalTasks": 10
+            },
+            {
+              "completedTasks": 10,
+              "lastModified": "2026-09-15T20:29:38.573Z",
+              "name": "add-distill-contract",
+              "status": "complete",
+              "totalTasks": 10
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
