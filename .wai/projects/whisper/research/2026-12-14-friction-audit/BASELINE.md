@@ -27,3 +27,4 @@ Demoted vs first report: `nothing to recall` as #1 (0 in-window), aliases (user 
 - whisper-r6l improve-supersede-target-hints · whisper-e3r accept-stdin-marker-for-append · whisper-8ck suggest-subcommands-on-unrecognized · whisper-w31 validate-topic-input-early · whisper-0so resolve `all` · whisper-43l upstream genesis-vibes help leak.
 
 Corpus: `events.jsonl` (pi+codex extraction), `omp_env_err.json`, `omp_fails.json`, original report (`artifact.md`, kept as-reviewed — its numbers are known-wrong).
+Not ticketed — audit recommendation "ensure the skill pack ships to repos where turu is routed": all evidence is pre-window (REPLy.jl Oct 1–3). Revisit only if an in-window case appears; note the drop here so the gap is a decision, not an omission.
