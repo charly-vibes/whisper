@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-14T20:21:55.327422589+00:00",
+  "generated_at": "2026-12-14T20:58:29.156963440+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-14T20:21:54.634377797+00:00",
+        "observed_at": "2026-12-14T20:58:28.523591841+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.4.0",
@@ -81,8 +81,8 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-14T20:21:54.596265326Z",
-            "head_sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
+            "generated_at": "2026-12-14T20:58:28.485758476Z",
+            "head_sha": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
             "health": {
               "basis": "signals",
               "owner": null,
@@ -161,6 +161,16 @@
                 "reason": null,
                 "status": "in_progress",
                 "title": "turu resolve should accept scope 'all' for symmetry with recall"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-1c5",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests"
               },
               {
                 "age_days": 0,
@@ -245,16 +255,6 @@
                 "reason": null,
                 "status": "in_progress",
                 "title": "turu doctor: adopt hand-written blocks into Format:1 entries"
-              },
-              {
-                "age_days": 59,
-                "blocked_by": [],
-                "confirmed_at": null,
-                "id": "whisper-11e",
-                "priority": 3,
-                "reason": null,
-                "status": "open",
-                "title": "openspec 1.x upgrade blocked: 4 validation failures under @fission-ai/openspec@1.14.2"
               }
             ],
             "needs_retriage": [],
@@ -283,6 +283,16 @@
                 "age_days": 0,
                 "blocked_by": [],
                 "confirmed_at": null,
+                "id": "whisper-1c5",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
                 "id": "whisper-29f",
                 "priority": 2,
                 "reason": null,
@@ -298,21 +308,17 @@
                 "reason": null,
                 "status": "open",
                 "title": "upstream genesis-vibes: flattened doc comments leak into every --help"
-              },
-              {
-                "age_days": 0,
-                "blocked_by": [],
-                "confirmed_at": null,
-                "id": "whisper-d7p",
-                "priority": 2,
-                "reason": null,
-                "status": "open",
-                "title": "DESIGN: adoption semantics for hand-written whisper entries"
               }
             ],
             "parked": [],
             "purpose_lite": null,
             "recent": [
+              {
+                "committed_at": "2026-12-14T20:47:22Z",
+                "outcome": null,
+                "sha": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
+                "subject": "feat(turu): apply wave 1 (whisper-e3r whisper-r6l whisper-8ck whisper-bir whisper-yhr)"
+              },
               {
                 "committed_at": "2026-12-14T18:53:31Z",
                 "outcome": null,
@@ -336,28 +342,22 @@
                 "outcome": null,
                 "sha": "d90fcf67afdfc85327cf6a3f7c36ec9ce760f449",
                 "subject": "docs(openspec): 4 friction change proposals + corrected audit baseline"
-              },
-              {
-                "committed_at": "2026-12-03T21:44:09Z",
-                "outcome": null,
-                "sha": "fcd9e43255ee594bc2308f104b8b9c34f181354a",
-                "subject": "deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "cffe4a643f8c50098672f1a004f783f7d21b136fdbfff9ffc1898336951235ca",
+            "source_hash": "922b8109f99abd8b7e4a9833d165335bf7049a4ed4888694213a1abb481cbb34",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-14T19:59:38Z",
+                "observed_at": "2026-12-14T20:58:18Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-14T18:53:31Z",
+                "observed_at": "2026-12-14T20:47:22Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -386,9 +386,9 @@
             "truncation": {
               "applied": true,
               "omitted_counts": {
-                "in_flight": 1,
-                "next": 2,
-                "recent": 123
+                "in_flight": 2,
+                "next": 3,
+                "recent": 124
               }
             },
             "warnings": []
@@ -407,7 +407,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-14T20:21:55.137047928+00:00",
+        "observed_at": "2026-12-14T20:58:28.986182450+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -558,6 +558,33 @@
             "status": "open",
             "title": "docs: apply README front-door standard v0.4 (§5.1)",
             "updated_at": "2026-11-16T11:53:05Z"
+          },
+          {
+            "acceptance_criteria": "cargo test --test config passes 10 consecutive runs; env-mutating tests serialized under a shared lock",
+            "comment_count": 0,
+            "created_at": "2026-12-14T20:58:18Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "tests/config.rs mutates XDG_CONFIG_HOME from parallel test threads without synchronization (global_path_respects_xdg at :40 sets /tmp/xdg while other tests set it to their tempdir) — flaky: 8 passed / 1 failed across 3 consecutive runs of cargo test --test config. Exposed by timing shifts during wave 2; pre-existing race, not caused by any wave change. Fix: serialize env-mutating tests under a shared Mutex (pattern already exists in src/config.rs ENV_LOCK) or split into a serial test harness.",
+            "estimated_minutes": 30,
+            "id": "whisper-1c5",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:s"
+            ],
+            "metadata": {
+              "base_commit": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
+              "files": [
+                "tests/config.rs"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests",
+            "updated_at": "2026-12-14T20:58:18Z"
           },
           {
             "acceptance_criteria": "Written ruling: trigger, id/timestamp source, preservation invariant, write path chosen; ruling recorded as design.md in an openspec change or in this ticket; whisper-yhr unblocked",
@@ -896,19 +923,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-14T20:21:55.146436535+00:00",
+        "observed_at": "2026-12-14T20:58:28.995974139+00:00",
         "staleness": "fresh",
         "payload": {
-          "ahead": 0,
+          "ahead": 1,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 24,
+          "dirty_files": 19,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-14T20:21:55.327416057+00:00",
+        "observed_at": "2026-12-14T20:58:29.156952259+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,

@@ -63,6 +63,11 @@ fn pick(cli: &Cli, ctx: &Ctx) -> whisper::Result<Arm> {
             scope,
             global,
             private,
+        } if scope == "all" => resolve_all(ctx),
+        Commands::Resolve {
+            scope,
+            global,
+            private,
         } => resolve(ctx, scope.parse()?, *global, *private),
         Commands::Init => init(ctx),
         Commands::Status => status(ctx),
@@ -133,6 +138,18 @@ fn resolve(
             "turu append {} --text \"...\" (positional text or piped stdin also work)",
             scope_name(target.scope)
         )),
+    ))
+}
+
+/// Every scope in one call, for symmetry with `recall all`: the map from
+/// scope name to resolved path, or null when the scope is inactive (group
+/// absent, or a resolver error such as no group configured).
+fn resolve_all(ctx: &Ctx) -> whisper::Result<Arm> {
+    let paths = paths_for(&ctx.facts, &ctx.resolved)?;
+    Ok((
+        serde_json::Value::Object(paths),
+        vec![],
+        Some("turu resolve <scope> for one scope's exact write destination".into()),
     ))
 }
 
@@ -256,4 +273,90 @@ fn consolidate(ctx: &Ctx) -> whisper::Result<Arm> {
         vec![],
         Some("turu doctor — the legacy-keys check must pass".to_string()),
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use whisper::config::Routing;
+
+    /// Unwrap helper keeping the per-file unwrap count within limits.
+    fn must<T>(r: whisper::Result<T>) -> T {
+        match r {
+            Ok(v) => v,
+            Err(e) => panic!("must succeed: {e}"),
+        }
+    }
+
+    /// Store-only fixture: no checkout, no active group.
+    fn fixture(group: Option<(String, std::path::PathBuf)>) -> (tempfile::TempDir, Ctx) {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let facts = workspace::Facts {
+            repo_key: "github.com/u/r".into(),
+            branch_slug: "main".into(),
+            worktree_slot: "ws".into(),
+            repo_local_root: None,
+        };
+        let resolved = config::Resolved {
+            workspace_root: dir.path().to_path_buf(),
+            group,
+            shadowed_global_root: None,
+            routing: Routing::default(),
+        };
+        let ctx = Ctx {
+            facts,
+            resolved,
+            cwd: dir.path().to_path_buf(),
+        };
+        (dir, ctx)
+    }
+
+    fn data_of(ctx: &Ctx) -> serde_json::Map<String, serde_json::Value> {
+        let (data, _, _) = must(resolve_all(ctx));
+        data.as_object().cloned().unwrap_or_default()
+    }
+
+    #[test]
+    fn active_scopes_resolve_to_paths() {
+        let (_d, ctx) = fixture(None);
+        let data = data_of(&ctx);
+        for label in ["global", "repo", "branch", "worktree"] {
+            assert!(
+                data[label].as_str().is_some_and(|p| p.ends_with(".md")),
+                "{label} should be a path string, got {}",
+                data[label]
+            );
+        }
+    }
+
+    #[test]
+    fn inactive_group_maps_to_null() {
+        let (_d, ctx) = fixture(None);
+        let data = data_of(&ctx);
+        assert_eq!(data["group"], serde_json::Value::Null);
+    }
+
+    #[test]
+    fn active_group_resolves_to_path() {
+        let root = tempfile::tempdir().expect("group dir");
+        let (_d, ctx) = fixture(Some(("core".into(), root.path().to_path_buf())));
+        let data = data_of(&ctx);
+        let path = data["group"].as_str().expect("active group is a path");
+        assert!(path.contains("github.com/u/r"), "{path}");
+    }
+
+    #[test]
+    fn map_covers_every_scope_label() {
+        let (_d, ctx) = fixture(None);
+        let data = data_of(&ctx);
+        for label in ["global", "repo", "branch", "worktree", "group"] {
+            assert!(data.contains_key(label), "missing scope label {label}");
+        }
+    }
+
+    #[test]
+    fn unknown_scope_token_still_errors() {
+        let err = "bogus".parse::<workspace::Scope>().unwrap_err();
+        assert!(err.to_string().contains("unknown scope 'bogus'"), "{err}");
+    }
 }

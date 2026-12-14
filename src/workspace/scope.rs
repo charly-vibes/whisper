@@ -144,7 +144,7 @@ fn duplicate_report(id: String) -> AppendReport {
 }
 
 /// Topics are bare keys: no whitespace, parens, or `#`.
-fn validate_topic(topic: Option<&str>) -> Result<()> {
+pub fn validate_topic(topic: Option<&str>) -> Result<()> {
     if let Some(t) = topic {
         let invalid = t.is_empty()
             || t.chars()

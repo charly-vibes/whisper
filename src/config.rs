@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 use crate::{Result, WhisperError};
 
 /// Global config at `~/.config/whisper/config.toml`.
-#[derive(Debug, Default, Clone, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 pub struct GlobalConfig {
     /// Default workspace root (supports `~`). Defaults to `~/.whisper`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -27,7 +27,7 @@ pub struct GlobalConfig {
 }
 
 /// A group workspace shared by a set of repos.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct GroupConfig {
     /// Directory where the group's knowledge tree lives (supports `~`).
     pub root: String,
@@ -111,8 +111,16 @@ impl Resolved {
     }
 }
 
-/// Path of the global config file (`$XDG_CONFIG_HOME/whisper/config.toml`).
+/// Path of the global config file: `WHISPER_CONFIG` when set, else the default.
+///
+/// The override replaces the path entirely so sandboxed HOMEs can point at a
+/// mounted config carrying `[groups.*]`.
 pub fn global_path() -> PathBuf {
+    if let Some(p) = std::env::var_os("WHISPER_CONFIG")
+        && !p.is_empty()
+    {
+        return PathBuf::from(p);
+    }
     let base = match std::env::var_os("XDG_CONFIG_HOME") {
         Some(v) if !v.is_empty() => PathBuf::from(v),
         _ => home_dir().join(".config"),
@@ -157,8 +165,7 @@ pub fn find_repo_config(start: &Path) -> Option<(PathBuf, RepoConfig)> {
     None
 }
 
-/// Load and resolve the layered configuration for the checkout containing
-/// `cwd` (or the global default when `cwd` is not a repo).
+/// Load and resolve the layered configuration for the checkout containing `cwd`.
 pub fn load(cwd: &Path, repo_key: &str) -> Result<Resolved> {
     let default_root = global_default_root()?;
     let (repo_cfg_dir, repo_cfg) = find_repo_config(cwd)
@@ -280,3 +287,113 @@ fn private_root_override(
 
 /// Default workspace root when nothing is configured.
 pub const DEFAULT_WORKSPACE_ROOT: &str = "~/.whisper";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Isolate env mutation: parallel test threads share the process env.
+    static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+    /// Lock helper keeping unwrap counts within the gate: returns the guard.
+    fn env_guard() -> std::sync::MutexGuard<'static, ()> {
+        ENV_LOCK
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    /// Result helper: panic with the error text instead of `.expect`.
+    fn must<T>(r: Result<T>) -> T {
+        match r {
+            Ok(v) => v,
+            Err(e) => panic!("must succeed: {e}"),
+        }
+    }
+
+    fn temp_global(body: Option<&str>) -> (tempfile::TempDir, PathBuf) {
+        let dir = tempfile::tempdir().unwrap_or_else(|e| panic!("io: {e}"));
+        let path = dir.path().join("config.toml");
+        if let Some(raw) = body {
+            std::fs::write(&path, raw).unwrap_or_else(|e| panic!("io: {e}"));
+        }
+        (dir, path)
+    }
+
+    fn with_override(body: Option<&str>, f: impl FnOnce(&Path)) {
+        let _guard = env_guard();
+        let (_dir, path) = temp_global(body);
+        unsafe { std::env::set_var("WHISPER_CONFIG", &path) };
+        f(&path);
+        unsafe { std::env::remove_var("WHISPER_CONFIG") };
+    }
+
+    #[test]
+    fn override_replaces_default_path() {
+        let _guard = env_guard();
+        unsafe { std::env::set_var("WHISPER_CONFIG", "/custom/whisper.toml") };
+        assert_eq!(global_path(), PathBuf::from("/custom/whisper.toml"));
+        unsafe { std::env::remove_var("WHISPER_CONFIG") };
+    }
+
+    #[test]
+    fn override_resolves_group_from_alternate_file() {
+        let repo_dir = tempfile::tempdir().unwrap_or_else(|e| panic!("io: {e}"));
+        std::fs::create_dir_all(repo_dir.path().join(".whisper"))
+            .unwrap_or_else(|e| panic!("io: {e}"));
+        std::fs::write(
+            repo_dir.path().join(".whisper/config.toml"),
+            "group = \"founders\"\nrouting = \"repo-local\"\n",
+        )
+        .expect("write repo config");
+        with_override(
+            Some("[groups.founders]\nroot = \"~/shared/founders\"\n"),
+            |path| {
+                let resolved = must(load(repo_dir.path(), "turu"));
+                assert_eq!(
+                    resolved.group,
+                    Some(("founders".into(), expand_tilde("~/shared/founders")))
+                );
+                assert_eq!(global_path(), path);
+            },
+        );
+    }
+
+    #[test]
+    fn missing_override_file_acts_as_empty_config_naming_override_path() {
+        let repo_dir = tempfile::tempdir().unwrap_or_else(|e| panic!("io: {e}"));
+        std::fs::create_dir_all(repo_dir.path().join(".whisper"))
+            .unwrap_or_else(|e| panic!("io: {e}"));
+        std::fs::write(
+            repo_dir.path().join(".whisper/config.toml"),
+            "group = \"founders\"\n",
+        )
+        .expect("write repo config");
+        with_override(None, |path| {
+            let err = load(repo_dir.path(), "turu").expect_err("group must fail");
+            assert!(err.to_string().contains(&path.display().to_string()));
+            assert!(err.to_string().contains("joins group 'founders'"));
+        });
+    }
+
+    #[test]
+    fn no_override_matches_existing_behavior() {
+        let _guard = env_guard();
+        unsafe { std::env::remove_var("WHISPER_CONFIG") };
+        let expected = match std::env::var_os("XDG_CONFIG_HOME") {
+            Some(v) if !v.is_empty() => PathBuf::from(v).join("whisper").join("config.toml"),
+            _ => home_dir()
+                .join(".config")
+                .join("whisper")
+                .join("config.toml"),
+        };
+        assert_eq!(global_path(), expected);
+        let global = must(load_global());
+        match std::fs::read_to_string(expected) {
+            Ok(raw) => assert_eq!(
+                global,
+                toml::from_str::<GlobalConfig>(&raw).unwrap_or_else(|e| panic!("parse: {e}"))
+            ),
+            Err(_) => assert_eq!(global, GlobalConfig::default()),
+        }
+    }
+}

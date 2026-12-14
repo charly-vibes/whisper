@@ -19,6 +19,7 @@ pub(crate) fn append(
     global: bool,
     private: bool,
 ) -> whisper::Result<Arm> {
+    workspace::validate_topic(topic)?;
     let text = collect_text(text, texts, stdin)?;
     reject_empty(&text)?;
     let target = append_target(scope, global, private, &ctx.facts, &ctx.resolved)?;
@@ -281,4 +282,33 @@ fn reject_empty(text: &str) -> whisper::Result<()> {
             .with_suggestion("pass --text \"...\", a positional text, or pipe stdin"));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Invalid topics reject before any payload is consumed — append hoists
+    /// validate_topic above collect_text, so stdin is never read (whisper-w31).
+    #[test]
+    fn invalid_topic_rejects_before_payload() {
+        for t in ["#x", "kaya evaluation"] {
+            let err = workspace::validate_topic(Some(t)).unwrap_err();
+            assert!(
+                err.to_string().contains(&format!("invalid topic '{t}'")),
+                "unexpected error: {err}"
+            );
+            assert!(
+                err.to_string()
+                    .contains("topics are bare keys like 'infra'")
+            );
+        }
+    }
+
+    /// Valid and absent topics pass validation unchanged.
+    #[test]
+    fn valid_and_absent_topics_pass() {
+        assert!(workspace::validate_topic(Some("infra")).is_ok());
+        assert!(workspace::validate_topic(None).is_ok());
+    }
 }

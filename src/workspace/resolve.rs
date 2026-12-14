@@ -202,6 +202,56 @@ pub fn ensure_private_ignored(facts: &Facts) -> Result<bool> {
     Ok(true)
 }
 
+#[cfg(test)]
+mod tests {
+    use super::Facts;
+    use crate::config::{Resolved, Routing};
+
+    /// Store-only fixture: workspace root tempdir, no checkout, no group.
+    fn fixture() -> (tempfile::TempDir, Facts, Resolved) {
+        let dir = tempfile::tempdir().unwrap_or_else(|e| panic!("tempdir: {e}"));
+        let facts = Facts {
+            repo_key: "github.com/u/r".into(),
+            branch_slug: "main".into(),
+            worktree_slot: "ws".into(),
+            repo_local_root: None,
+        };
+        let resolved = Resolved {
+            workspace_root: dir.path().to_path_buf(),
+            group: None,
+            shadowed_global_root: None,
+            routing: Routing::default(),
+        };
+        (dir, facts, resolved)
+    }
+
+    #[test]
+    fn worktree_scope_always_resolves_to_a_path() {
+        let (dir, facts, resolved) = fixture();
+        let t = super::resolve(super::Scope::Worktree, &facts, &resolved)
+            .unwrap_or_else(|e| panic!("worktree must resolve: {e}"));
+        assert!(t.path.starts_with(dir.path()));
+        assert!(t.path.ends_with("env.md"));
+    }
+
+    #[test]
+    fn inactive_group_errors_with_hint() {
+        let (_dir, facts, resolved) = fixture();
+        let err = super::resolve(super::Scope::Group, &facts, &resolved)
+            .expect_err("no group configured");
+        assert!(err.to_string().contains("no group is active"), "{err}");
+    }
+
+    #[test]
+    fn active_group_resolves_under_group_root() {
+        let (group_dir, facts, mut resolved) = fixture();
+        resolved.group = Some(("g".to_string(), group_dir.path().to_path_buf()));
+        let t = super::resolve(super::Scope::Group, &facts, &resolved)
+            .unwrap_or_else(|e| panic!("group must resolve: {e}"));
+        assert!(t.path.starts_with(group_dir.path()));
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Layout operations
 // ---------------------------------------------------------------------------

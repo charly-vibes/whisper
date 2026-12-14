@@ -20,6 +20,8 @@ mod resolve;
 mod scope;
 mod supersede;
 
+pub use scope::validate_topic;
+
 pub use block::{agents_sync, managed_block_content, turu_injector};
 pub use init::{
     ConsolidateReport, InitReport, consolidate, init, legacy_variants, scope_files_for,
