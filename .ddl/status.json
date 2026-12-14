@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-14T21:10:32.132580541+00:00",
+  "generated_at": "2026-12-14T21:14:19.423013137+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-14T21:10:31.416649718+00:00",
+        "observed_at": "2026-12-14T21:14:18.447737702+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.4.0",
@@ -33,8 +33,8 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-14T21:10:31.379208042Z",
-            "head_sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
+            "generated_at": "2026-12-14T21:14:18.369855842Z",
+            "head_sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
             "health": {
               "basis": "signals",
               "owner": null,
@@ -79,16 +79,6 @@
                 "reason": null,
                 "status": "open",
                 "title": "Research: Hegel property-based testing plan (antithesis-research)"
-              },
-              {
-                "age_days": 0,
-                "blocked_by": [],
-                "confirmed_at": null,
-                "id": "whisper-1c5",
-                "priority": 2,
-                "reason": null,
-                "status": "open",
-                "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests"
               },
               {
                 "age_days": 0,
@@ -157,16 +147,6 @@
                 "age_days": 0,
                 "blocked_by": [],
                 "confirmed_at": null,
-                "id": "whisper-1c5",
-                "priority": 2,
-                "reason": null,
-                "status": "open",
-                "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests"
-              },
-              {
-                "age_days": 0,
-                "blocked_by": [],
-                "confirmed_at": null,
                 "id": "whisper-29f",
                 "priority": 2,
                 "reason": null,
@@ -182,11 +162,27 @@
                 "reason": null,
                 "status": "open",
                 "title": "upstream genesis-vibes: flattened doc comments leak into every --help"
+              },
+              {
+                "age_days": 17,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-g6p",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "genesis: adopt missing modules — envelope, cli, config, status, aix"
               }
             ],
             "parked": [],
             "purpose_lite": null,
             "recent": [
+              {
+                "committed_at": "2026-12-14T21:11:38Z",
+                "outcome": null,
+                "sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
+                "subject": "fix(turu): review findings — payload-drop warning, unreadable-config warning, supersedes doc bullet (whisper-e3r whisper-e0i whisper-r6l)"
+              },
               {
                 "committed_at": "2026-12-14T21:01:23Z",
                 "outcome": null,
@@ -210,28 +206,22 @@
                 "outcome": null,
                 "sha": "036e52934d0ba85c4149c4c49d87e242ed96d588",
                 "subject": "chore(tracker): apply issue-review fixes (whisper-r6l whisper-e3r whisper-8ck whisper-w31 whisper-0so whisper-43l whisper-bir whisper-yhr whisper-e0i whisper-d7p)"
-              },
-              {
-                "committed_at": "2026-12-14T18:32:17Z",
-                "outcome": null,
-                "sha": "7f404a6570c2611108b1942ab73981241a7a3f29",
-                "subject": "chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "ded87052dc7183e8952171b9c818cb5f04741964cf4f722c13f4996158bea110",
+            "source_hash": "57ad218b4edf452b430852c77a20415cb3794468467998a0a5f534007f47ad0d",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-14T21:01:09Z",
+                "observed_at": "2026-12-14T21:14:17Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-14T21:01:23Z",
+                "observed_at": "2026-12-14T21:11:38Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -260,8 +250,8 @@
             "truncation": {
               "applied": true,
               "omitted_counts": {
-                "next": 2,
-                "recent": 126
+                "next": 1,
+                "recent": 127
               }
             },
             "warnings": []
@@ -280,7 +270,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-14T21:10:31.939532412+00:00",
+        "observed_at": "2026-12-14T21:14:19.191482972+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -357,33 +347,6 @@
             "status": "open",
             "title": "docs: apply README front-door standard v0.4 (§5.1)",
             "updated_at": "2026-11-16T11:53:05Z"
-          },
-          {
-            "acceptance_criteria": "cargo test --test config passes 10 consecutive runs; env-mutating tests serialized under a shared lock",
-            "comment_count": 0,
-            "created_at": "2026-12-14T20:58:18Z",
-            "created_by": "charly vibes",
-            "dependency_count": 0,
-            "dependent_count": 0,
-            "description": "tests/config.rs mutates XDG_CONFIG_HOME from parallel test threads without synchronization (global_path_respects_xdg at :40 sets /tmp/xdg while other tests set it to their tempdir) — flaky: 8 passed / 1 failed across 3 consecutive runs of cargo test --test config. Exposed by timing shifts during wave 2; pre-existing race, not caused by any wave change. Fix: serialize env-mutating tests under a shared Mutex (pattern already exists in src/config.rs ENV_LOCK) or split into a serial test harness.",
-            "estimated_minutes": 30,
-            "id": "whisper-1c5",
-            "issue_type": "task",
-            "labels": [
-              "afk",
-              "complexity:s"
-            ],
-            "metadata": {
-              "base_commit": "698c10bc194e4b933cfa480c1054c25e2e0fe019",
-              "files": [
-                "tests/config.rs"
-              ]
-            },
-            "owner": "charly.vibes@proton.me",
-            "priority": 2,
-            "status": "open",
-            "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests",
-            "updated_at": "2026-12-14T20:58:18Z"
           },
           {
             "acceptance_criteria": "Local gate (Meter): ! turu --help | grep -q Clap-derivable. Close condition: upstream genesis-vibes fix merged or vendored patch lands in this repo; add external_ref when the upstream PR exists.",
@@ -471,19 +434,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-14T21:10:31.951488018+00:00",
+        "observed_at": "2026-12-14T21:14:19.201842461+00:00",
         "staleness": "fresh",
         "payload": {
-          "ahead": 0,
+          "ahead": 1,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 15,
+          "dirty_files": 12,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-14T21:10:32.132573127+00:00",
+        "observed_at": "2026-12-14T21:14:19.423000634+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,

@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T21:10:31.359074408Z",
+    "generated_at": "2026-12-14T21:14:18.349090658Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-14T21:01:09Z",
+        "observed_at": "2026-12-14T21:14:17Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T21:01:23Z",
+        "observed_at": "2026-12-14T21:11:38Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -80,16 +80,6 @@
         "priority": 1,
         "blocked_by": [],
         "age_days": 28,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "whisper-1c5",
-        "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 0,
         "reason": null,
         "confirmed_at": null
       },
@@ -170,16 +160,6 @@
         "confirmed_at": null
       },
       {
-        "id": "whisper-1c5",
-        "title": "tests/config.rs: XDG_CONFIG_HOME env race between parallel tests",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "whisper-29f",
         "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)",
         "status": "open",
@@ -198,11 +178,27 @@
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
+      },
+      {
+        "id": "whisper-g6p",
+        "title": "genesis: adopt missing modules — envelope, cli, config, status, aix",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 17,
+        "reason": null,
+        "confirmed_at": null
       }
     ],
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
+        "committed_at": "2026-12-14T21:11:38Z",
+        "subject": "fix(turu): review findings — payload-drop warning, unreadable-config warning, supersedes doc bullet (whisper-e3r whisper-e0i whisper-r6l)",
+        "outcome": null
+      },
       {
         "sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
         "committed_at": "2026-12-14T21:01:23Z",
@@ -226,12 +222,6 @@
         "committed_at": "2026-12-14T18:53:31Z",
         "subject": "chore(tracker): apply issue-review fixes (whisper-r6l whisper-e3r whisper-8ck whisper-w31 whisper-0so whisper-43l whisper-bir whisper-yhr whisper-e0i whisper-d7p)",
         "outcome": null
-      },
-      {
-        "sha": "7f404a6570c2611108b1942ab73981241a7a3f29",
-        "committed_at": "2026-12-14T18:32:17Z",
-        "subject": "chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)",
-        "outcome": null
       }
     ],
     "health": {
@@ -249,12 +239,12 @@
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "next": 2,
-        "recent": 126
+        "next": 1,
+        "recent": 127
       }
     },
-    "head_sha": "ce8ffa07f0d0c48345d64c02eeead1db3649052d",
-    "source_hash": "ded87052dc7183e8952171b9c818cb5f04741964cf4f722c13f4996158bea110",
+    "head_sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
+    "source_hash": "57ad218b4edf452b430852c77a20415cb3794468467998a0a5f534007f47ad0d",
     "warnings": []
   },
   "warnings": [],
