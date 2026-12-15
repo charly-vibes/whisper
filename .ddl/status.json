@@ -2,13 +2,13 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-15T17:04:37.292153276+00:00",
+  "generated_at": "2026-12-15T17:05:41.343068607+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-15T17:04:36.519307568+00:00",
+        "observed_at": "2026-12-15T17:05:40.449534184+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.5.0",
@@ -33,16 +33,16 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-15T17:04:36.341039357Z",
-            "head_sha": "05ed6bdfb342240f4f1f80b4232e107230f71e89",
+            "generated_at": "2026-12-15T17:05:40.292189285Z",
+            "head_sha": "acd4cac5a89942c77bcaf33ec7f7280aa2146c24",
             "health": {
               "basis": "signals",
               "owner": null,
-              "reason": "orphan_commits: 8 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))",
+              "reason": "orphan_commits: 9 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))",
               "signals": [
                 {
                   "kind": "orphan_commits",
-                  "reason": "8 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+                  "reason": "9 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
                 }
               ],
               "status": "amber"
@@ -188,6 +188,12 @@
             "purpose_lite": null,
             "recent": [
               {
+                "committed_at": "2026-12-15T17:05:02Z",
+                "outcome": null,
+                "sha": "acd4cac5a89942c77bcaf33ec7f7280aa2146c24",
+                "subject": "fix: evidence the swept closes blocking arming (DDL-yo1a)"
+              },
+              {
                 "committed_at": "2026-12-15T00:17:49Z",
                 "outcome": null,
                 "sha": "05ed6bdfb342240f4f1f80b4232e107230f71e89",
@@ -210,16 +216,10 @@
                 "outcome": null,
                 "sha": "301e4979365ca6de0f5a4a8bd3b312c33179abd5",
                 "subject": "release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints"
-              },
-              {
-                "committed_at": "2026-12-14T21:16:04Z",
-                "outcome": null,
-                "sha": "d1d4f250d4d26fdc35c9b992b143fa0307369c14",
-                "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "cd22d9ee9a68782f6485af77979e16fbdfe72f473179756804bbe07d4d58c947",
+            "source_hash": "8baa5f292f25d3237727bbfcc6bd4bf1f7abff3c2dafd5973e873fafe72b9ce5",
             "sources": [
               {
                 "detail": null,
@@ -231,7 +231,7 @@
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-15T00:17:49Z",
+                "observed_at": "2026-12-15T17:05:02Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -261,7 +261,7 @@
               "applied": true,
               "omitted_counts": {
                 "next": 2,
-                "recent": 133
+                "recent": 134
               }
             },
             "warnings": []
@@ -280,7 +280,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-15T17:04:37.102156380+00:00",
+        "observed_at": "2026-12-15T17:05:41.113033449+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -459,19 +459,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-15T17:04:37.111098747+00:00",
+        "observed_at": "2026-12-15T17:05:41.121893522+00:00",
         "staleness": "fresh",
         "payload": {
           "ahead": null,
           "behind": null,
           "branch": "feat/ddl-yo1a-arming",
-          "dirty_files": 12,
+          "dirty_files": 17,
           "upstream_detail": "no upstream configured for this branch"
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-15T17:04:37.292138609+00:00",
+        "observed_at": "2026-12-15T17:05:41.343053177+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,
