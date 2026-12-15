@@ -5,20 +5,20 @@
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-12-14",
-    "generated_at": "2026-12-14T23:28:19.636472886Z",
+    "as_of": "2026-12-15",
+    "generated_at": "2026-12-15T00:17:48.875464115Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-14T21:15:01Z",
+        "observed_at": "2026-12-15T00:16:10Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-14T23:19:47Z",
+        "observed_at": "2026-12-14T23:28:26Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -57,7 +57,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 28,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -69,7 +69,7 @@
         "blocked_by": [
           "whisper-cyl"
         ],
-        "age_days": 28,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -79,7 +79,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 28,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -89,7 +89,7 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 1,
         "reason": null,
         "confirmed_at": null
       },
@@ -99,7 +99,7 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 1,
         "reason": null,
         "confirmed_at": null
       },
@@ -109,7 +109,17 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 18,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "whisper-lmt",
+        "title": "brief-drift gate forces a render refresh before every commit (render-per-commit friction)",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
         "reason": null,
         "confirmed_at": null
       },
@@ -119,7 +129,7 @@
         "status": "open",
         "priority": 3,
         "blocked_by": [],
-        "age_days": 59,
+        "age_days": 60,
         "reason": null,
         "confirmed_at": null
       }
@@ -133,7 +143,7 @@
         "blocked_by": [
           "whisper-cyl"
         ],
-        "age_days": 28,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       }
@@ -145,7 +155,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 28,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -155,7 +165,7 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [],
-        "age_days": 28,
+        "age_days": 29,
         "reason": null,
         "confirmed_at": null
       },
@@ -165,7 +175,7 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 1,
         "reason": null,
         "confirmed_at": null
       },
@@ -175,7 +185,7 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 0,
+        "age_days": 1,
         "reason": null,
         "confirmed_at": null
       },
@@ -185,7 +195,7 @@
         "status": "open",
         "priority": 2,
         "blocked_by": [],
-        "age_days": 17,
+        "age_days": 18,
         "reason": null,
         "confirmed_at": null
       }
@@ -193,6 +203,12 @@
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "bcba7fa348cba136c7f45e7016569c2461fc7867",
+        "committed_at": "2026-12-14T23:28:26Z",
+        "subject": "fix(release): contract-bundle asset name matches make-contract-bundle output",
+        "outcome": null
+      },
       {
         "sha": "b2ec53266c81fc48a4d3640aab48313134b7dc1f",
         "committed_at": "2026-12-14T23:19:47Z",
@@ -216,12 +232,6 @@
         "committed_at": "2026-12-14T21:15:11Z",
         "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)",
         "outcome": null
-      },
-      {
-        "sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
-        "committed_at": "2026-12-14T21:11:38Z",
-        "subject": "fix(turu): review findings — payload-drop warning, unreadable-config warning, supersedes doc bullet (whisper-e3r whisper-e0i whisper-r6l)",
-        "outcome": null
       }
     ],
     "health": {
@@ -230,21 +240,21 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "6 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+          "reason": "7 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 6 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+      "reason": "orphan_commits: 7 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "next": 1,
-        "recent": 131
+        "next": 2,
+        "recent": 132
       }
     },
-    "head_sha": "b2ec53266c81fc48a4d3640aab48313134b7dc1f",
-    "source_hash": "42bea1aa2b5f6bb7335a73aa463b683a3fb7e75375cd811ae42048593d936db2",
+    "head_sha": "bcba7fa348cba136c7f45e7016569c2461fc7867",
+    "source_hash": "f83de908c6a06d93e6f750c6ec52e1648847e43c9708036bca0061242fe97142",
     "warnings": []
   },
   "warnings": [],

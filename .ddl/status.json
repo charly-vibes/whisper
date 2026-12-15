@@ -2,21 +2,21 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-14T23:28:20.611426606+00:00",
+  "generated_at": "2026-12-15T00:17:49.767355062+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-14T23:28:19.875478856+00:00",
+        "observed_at": "2026-12-15T00:17:49.113942601+00:00",
         "staleness": "fresh",
         "payload": {
           "cli_version": "0.5.0",
           "data": {
-            "as_of": "2026-12-14",
+            "as_of": "2026-12-15",
             "blocked": [
               {
-                "age_days": 28,
+                "age_days": 29,
                 "blocked_by": [
                   "whisper-cyl"
                 ],
@@ -33,23 +33,23 @@
               "updated_at": "2026-11-18T21:12:09.047748660Z"
             },
             "focus": [],
-            "generated_at": "2026-12-14T23:28:19.717501444Z",
-            "head_sha": "b2ec53266c81fc48a4d3640aab48313134b7dc1f",
+            "generated_at": "2026-12-15T00:17:48.955432029Z",
+            "head_sha": "bcba7fa348cba136c7f45e7016569c2461fc7867",
             "health": {
               "basis": "signals",
               "owner": null,
-              "reason": "orphan_commits: 6 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))",
+              "reason": "orphan_commits: 7 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))",
               "signals": [
                 {
                   "kind": "orphan_commits",
-                  "reason": "6 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
+                  "reason": "7 commits in the 14-day window link no tracker id or open work-item path: 301e4979365ca6de0f5a4a8bd3b312c33179abd5 (release: v0.12.0 — stdin marker, resolve all, did-you-mean, supersedes hints); 7f404a6570c2611108b1942ab73981241a7a3f29 (chore(tracker): title-link openspec changes to beads, priorities per corrected audit (r6l e3r P1; bir yhr e0i new)); a4bcd4848d03d0199de4cceba5223a56846003f8 (chore(deps): genesis-vibes 0.15 -> 0.16 (private-zone is_ignored/tracked verified, tpf 3.5)); b2ec53266c81fc48a4d3640aab48313134b7dc1f (fix(release): pin wild-vibes 0.2.0 — 0.2.1 was never published to crates.io); bcba7fa348cba136c7f45e7016569c2461fc7867 (fix(release): contract-bundle asset name matches make-contract-bundle output); d90fcf67afdfc85327cf6a3f7c36ec9ce760f449 (docs(openspec): 4 friction change proposals + corrected audit baseline); fcd9e43255ee594bc2308f104b8b9c34f181354a (deps: genesis-vibes 0.17 (brief renders regenerated via podras brief --write))"
                 }
               ],
               "status": "amber"
             },
             "in_flight": [
               {
-                "age_days": 28,
+                "age_days": 29,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-6p2",
@@ -59,7 +59,7 @@
                 "title": "docs: apply README front-door standard v0.4 (§5.1)"
               },
               {
-                "age_days": 28,
+                "age_days": 29,
                 "blocked_by": [
                   "whisper-cyl"
                 ],
@@ -71,7 +71,7 @@
                 "title": "Implement Hegel property tests"
               },
               {
-                "age_days": 28,
+                "age_days": 29,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-cyl",
@@ -81,7 +81,7 @@
                 "title": "Research: Hegel property-based testing plan (antithesis-research)"
               },
               {
-                "age_days": 0,
+                "age_days": 1,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-29f",
@@ -91,7 +91,7 @@
                 "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)"
               },
               {
-                "age_days": 0,
+                "age_days": 1,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-43l",
@@ -101,7 +101,7 @@
                 "title": "upstream genesis-vibes: flattened doc comments leak into every --help"
               },
               {
-                "age_days": 17,
+                "age_days": 18,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-g6p",
@@ -111,7 +111,17 @@
                 "title": "genesis: adopt missing modules — envelope, cli, config, status, aix"
               },
               {
-                "age_days": 59,
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "whisper-lmt",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "brief-drift gate forces a render refresh before every commit (render-per-commit friction)"
+              },
+              {
+                "age_days": 60,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-11e",
@@ -124,7 +134,7 @@
             "needs_retriage": [],
             "next": [
               {
-                "age_days": 28,
+                "age_days": 29,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-6p2",
@@ -134,7 +144,7 @@
                 "title": "docs: apply README front-door standard v0.4 (§5.1)"
               },
               {
-                "age_days": 28,
+                "age_days": 29,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-cyl",
@@ -144,7 +154,7 @@
                 "title": "Research: Hegel property-based testing plan (antithesis-research)"
               },
               {
-                "age_days": 0,
+                "age_days": 1,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-29f",
@@ -154,7 +164,7 @@
                 "title": "native .ddl/turu/ state lookup (ddl DDL-5e98.3.8)"
               },
               {
-                "age_days": 0,
+                "age_days": 1,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-43l",
@@ -164,7 +174,7 @@
                 "title": "upstream genesis-vibes: flattened doc comments leak into every --help"
               },
               {
-                "age_days": 17,
+                "age_days": 18,
                 "blocked_by": [],
                 "confirmed_at": null,
                 "id": "whisper-g6p",
@@ -177,6 +187,12 @@
             "parked": [],
             "purpose_lite": null,
             "recent": [
+              {
+                "committed_at": "2026-12-14T23:28:26Z",
+                "outcome": null,
+                "sha": "bcba7fa348cba136c7f45e7016569c2461fc7867",
+                "subject": "fix(release): contract-bundle asset name matches make-contract-bundle output"
+              },
               {
                 "committed_at": "2026-12-14T23:19:47Z",
                 "outcome": null,
@@ -200,28 +216,22 @@
                 "outcome": null,
                 "sha": "25e10315269734e729c2be6612298c4de4f079f1",
                 "subject": "fix(tests): serialize env mutations in tests/config.rs (whisper-1c5)"
-              },
-              {
-                "committed_at": "2026-12-14T21:11:38Z",
-                "outcome": null,
-                "sha": "5e0459df8f9d4feccd51dff5c23cd7e64d9e965f",
-                "subject": "fix(turu): review findings — payload-drop warning, unreadable-config warning, supersedes doc bullet (whisper-e3r whisper-e0i whisper-r6l)"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "42bea1aa2b5f6bb7335a73aa463b683a3fb7e75375cd811ae42048593d936db2",
+            "source_hash": "f83de908c6a06d93e6f750c6ec52e1648847e43c9708036bca0061242fe97142",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-14T21:15:01Z",
+                "observed_at": "2026-12-15T00:16:10Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-14T23:19:47Z",
+                "observed_at": "2026-12-14T23:28:26Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -250,8 +260,8 @@
             "truncation": {
               "applied": true,
               "omitted_counts": {
-                "next": 1,
-                "recent": 131
+                "next": 2,
+                "recent": 132
               }
             },
             "warnings": []
@@ -270,7 +280,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-14T23:28:20.418337960+00:00",
+        "observed_at": "2026-12-15T00:17:49.596810947+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -347,6 +357,21 @@
             "status": "open",
             "title": "docs: apply README front-door standard v0.4 (§5.1)",
             "updated_at": "2026-11-16T11:53:05Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-15T00:16:10Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Observed 3x during the v0.12.0 release: lefthook's ddl-brief-drift gate fails every commit whose parent changed renderable state, because the committed BRIEF render's omitted_counts.recent is exactly one behind at the next commit's gate run. Each commit then needs: ddl status --refresh (which writes .ddl/status.json WITHOUT a trailing newline, tripping end-of-file-fixer) -> printf newline -> stage -> commit. This turn is undocumented and easy to get wrong (3 failed commits before the ritual was internalized). Options: (a) normalize omitted_counts.recent in the gate's jq (like it already does for generated_at/cli_version/recent), (b) tolerate +-1 on recent counts, (c) document the ritual in the gate's hint. Evidence: commits 301e497936, b2ec53266c, bcba7fa348 each required a preceding render refresh; gate source in lefthook.yml ddl-brief-drift block (normalize_json already deletes .data.recent but keeps omitted_counts).",
+            "id": "whisper-lmt",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "brief-drift gate forces a render refresh before every commit (render-per-commit friction)",
+            "updated_at": "2026-12-15T00:16:10Z"
           },
           {
             "acceptance_criteria": "Local gate (Meter): ! turu --help | grep -q Clap-derivable. Close condition: upstream genesis-vibes fix merged or vendored patch lands in this repo; add external_ref when the upstream PR exists.",
@@ -434,19 +459,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-14T23:28:20.430352256+00:00",
+        "observed_at": "2026-12-15T00:17:49.606318572+00:00",
         "staleness": "fresh",
         "payload": {
           "ahead": 0,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 10,
+          "dirty_files": 13,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-14T23:28:20.611420465+00:00",
+        "observed_at": "2026-12-15T00:17:49.767348841+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 7,
