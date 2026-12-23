@@ -1,7 +1,7 @@
 //! `distill --commit` semantics: install, drift refusal, replay noop,
 //! revision id validation, immutable revisions.
 
-use crate::common::{Uw, at, begin_distill, repo_env, resolve_repo_path};
+use crate::common::{Uw, at, begin_distill, json_field, repo_env, resolve_repo_path};
 use predicates::str::contains;
 
 #[test]
@@ -195,4 +195,92 @@ pub(crate) fn distill_two_cycles_produce_two_distinct_immutable_revisions() {
         pre
     );
     assert_eq!(std::fs::read_to_string(&target).uw(), "second distill\n");
+}
+
+#[test]
+pub(crate) fn distill_commit_loads_existing_bare_hex_sidecar() {
+    let fx = LegacyFixture::seed();
+    fx.write_sidecar(&fx.bare_hex);
+    fx.write_working();
+    fx.commit();
+    assert_eq!(
+        std::fs::read_to_string(&fx.target).uw(),
+        "distilled\n",
+        "existing-format sidecar must still load and commit"
+    );
+}
+
+/// One began revision seeded through the real CLI, plus handles to commit
+/// against it after the sidecar has been rewritten in the legacy shape.
+struct LegacyFixture {
+    _tmp: tempfile::TempDir,
+    home: std::path::PathBuf,
+    repo: std::path::PathBuf,
+    target: std::path::PathBuf,
+    revision: String,
+    rev_dir: std::path::PathBuf,
+    bare_hex: String,
+}
+
+impl LegacyFixture {
+    fn seed() -> Self {
+        let tmp = tempfile::tempdir().uw();
+        let (home, repo) = repo_env(&tmp);
+        at(&home, &repo, "2026-01-01T00:00:00Z")
+            .args(["append", "repo", "--text", "legacy format fact"])
+            .assert()
+            .success();
+        let out = String::from_utf8(
+            at(&home, &repo, "2026-01-05T00:00:00Z")
+                .args(["distill", "repo", "--begin", "--json"])
+                .output()
+                .uw()
+                .stdout,
+        )
+        .uw();
+        let revision = json_field(&out, "revision");
+        let bare_hex = json_field(&out, "sha256");
+        distill_begin_envelope_sha_is_bare_hex(&bare_hex);
+        let target = resolve_repo_path(&home, &repo);
+        let rev_dir = target.parent().uw().join("revisions").join(&revision);
+        Self {
+            _tmp: tmp,
+            home,
+            repo,
+            target,
+            revision,
+            rev_dir,
+            bare_hex,
+        }
+    }
+
+    /// Sidecar in the exact previous-release shape: bare-hex target_sha256.
+    fn write_sidecar(&self, bare_hex: &str) {
+        let meta = serde_json::json!({
+            "revision": self.revision,
+            "target_path": self.target,
+            "target_sha256": bare_hex,
+            "snapshot_path": self.rev_dir.join("snapshot.md"),
+            "working_path": self.rev_dir.join("working.md"),
+        });
+        std::fs::write(self.rev_dir.join("meta.json"), meta.to_string()).uw();
+    }
+
+    fn write_working(&self) {
+        std::fs::write(self.rev_dir.join("working.md"), "distilled\n").uw();
+    }
+
+    fn commit(&self) {
+        at(&self.home, &self.repo, "2026-01-05T00:00:00Z")
+            .args(["distill", "repo", "--commit", "--revision", &self.revision])
+            .assert()
+            .success();
+    }
+}
+
+/// The digest crosses the boundary bare — 64 hex digits, no algo: tag — in
+/// the begin envelope and the persisted sidecar alike.
+fn distill_begin_envelope_sha_is_bare_hex(bare_hex: &str) {
+    assert_eq!(bare_hex.len(), 64, "bare hex digest: {bare_hex}");
+    assert!(!bare_hex.contains(':'), "no algo tag: {bare_hex}");
 }

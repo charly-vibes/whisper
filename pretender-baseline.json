@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "adopted_at": "2026-11-27T18:55:43Z",
+  "adopted_at": "2026-12-23T03:33:56Z",
   "finding_ids": [
     "src/cmds/knowledge.rs::::bool_cluster",
     "src/cmds/knowledge.rs::append::params_max",
@@ -8,6 +8,7 @@
     "src/cmds/knowledge.rs::recall_cmd::params_max",
     "src/cmds/support.rs::append_target::params_max",
     "src/config.rs::private_root_override::params_max",
+    "src/distill.rs::load_meta::function_lines_max",
     "src/distill.rs::replay_report::params_max",
     "src/distill.rs::write_revision_meta::params_max",
     "src/recall.rs::render::params_max",

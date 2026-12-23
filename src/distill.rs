@@ -6,9 +6,21 @@ use serde::Serialize;
 use serde_json::json;
 use std::fs;
 
+use genesis::digest::{Digest, DigestAlgo};
+
 use crate::entry;
 use crate::workspace::{self, Target};
 use crate::{Result, WhisperError};
+
+/// Sidecar boundary: a sha256 value crossing the distill boundary — freshly
+/// computed at revision construction, or loaded back from a revision's
+/// meta.json — must be a valid genesis Digest (64 lowercase hex digits).
+/// Persisted sidecars store bare hex (the existing format), so validation
+/// uses the bare-hex constructor; tagged `sha256:…` output is never emitted.
+fn sha256_digest(hex: &str) -> Result<Digest> {
+    Digest::new(DigestAlgo::Sha256, hex)
+        .map_err(|e| WhisperError::new(format!("invalid sha256 digest: {e}")))
+}
 
 /// Snapshot + working paths for one revision.
 #[derive(Debug, Serialize)]
@@ -36,16 +48,24 @@ pub struct CommitReport {
 
 /// `turu distill <scope> --begin`: snapshot the scope's current state into
 /// an immutable revision dir and return the working paths.
-pub fn begin(target: &Target, ts: &str) -> Result<Revision> {
-    if !target.path.exists() {
-        return Err(WhisperError::new(format!(
-            "scope file does not exist: {}",
-            target.path.display()
-        ))
-        .with_suggestion("turu init to create the layout (an empty file needs no distill)"));
+fn ensure_scope_file(target: &Target) -> Result<()> {
+    if target.path.exists() {
+        return Ok(());
     }
+    Err(WhisperError::new(format!(
+        "scope file does not exist: {}",
+        target.path.display()
+    ))
+    .with_suggestion("turu init to create the layout (an empty file needs no distill)"))
+}
+
+pub fn begin(target: &Target, ts: &str) -> Result<Revision> {
+    ensure_scope_file(target)?;
     let raw = std::fs::read_to_string(&target.path).map_err(WhisperError::from)?;
     let sha = entry::sha256_hex(&raw);
+    // Revision-construction boundary: the snapshot digest must validate as
+    // a genesis Digest (bare hex, matching the persisted sidecar format).
+    sha256_digest(&sha)?;
     let id = format!("{}-{}", ts.replace([':', '-'], ""), &sha[..8]);
     let rev_dir = revision_dir(target, &id)?;
     let snapshot_path = rev_dir.join("snapshot.md");
@@ -55,14 +75,13 @@ pub fn begin(target: &Target, ts: &str) -> Result<Revision> {
     // Recency signal for the rewrite pass (empty map → omitted).
     let items = entry::parse_file(&raw);
     let recency = crate::usage::recency_for(&items, &target.path);
-    let recency = (!recency.is_empty()).then_some(recency);
     Ok(Revision {
         id,
         snapshot_path,
         working_path,
         target_path: target.path.clone(),
         sha256: sha,
-        recency,
+        recency: (!recency.is_empty()).then_some(recency),
     })
 }
 
@@ -117,12 +136,22 @@ fn load_meta(
     })?;
     let meta: serde_json::Value = serde_json::from_str(&raw)
         .map_err(|e| WhisperError::new(format!("corrupt revision metadata: {e}")))?;
+    let begin_sha = meta["target_sha256"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
+    // Sidecar-read boundary: persisted target_sha256 is bare hex (existing
+    // format); refuse malformed digits here, before drift comparison.
+    sha256_digest(&begin_sha).map_err(|e| {
+        WhisperError::new(format!(
+            "corrupt revision metadata in {}: {e}",
+            rev_dir.display()
+        ))
+        .with_suggestion("re-run `turu distill <scope> --begin`")
+    })?;
     Ok((
         meta["revision"].as_str().unwrap_or_default().to_string(),
-        meta["target_sha256"]
-            .as_str()
-            .unwrap_or_default()
-            .to_string(),
+        begin_sha,
         meta["working_path"]
             .as_str()
             .map(std::path::PathBuf::from)
