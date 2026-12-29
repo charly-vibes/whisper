@@ -43,28 +43,28 @@ none
 
 ## Recent
 
+- aabcf481801b54203f0599ba7b3dfc8d58c230d7 feat: agents-doc command (genesis-ucv8) (2026-12-29T19:30:40Z)
 - e97fefaa473ee1e850aa5ca01cb09c508cb8dc4f distill: validate persisted digests via genesis::digest (whisper-j5x) (2026-12-23T03:34:49Z)
 - 9f43594aa2a48f41f903822f621800490acac160 chore: arm ddl gates (DDL-yo1a) (2026-12-15T17:06:12Z)
 - acd4cac5a89942c77bcaf33ec7f7280aa2146c24 fix: evidence the swept closes blocking arming (DDL-yo1a) (2026-12-15T17:05:02Z)
 - 05ed6bdfb342240f4f1f80b4232e107230f71e89 knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope) (2026-12-15T00:17:49Z)
-- bcba7fa348cba136c7f45e7016569c2461fc7867 fix(release): contract-bundle asset name matches make-contract-bundle output (2026-12-14T23:28:26Z)
-(136 more omitted)
+(137 more omitted)
 
 ## Health + confidence
 
-Health: **amber** — basis: signals — owner: none — reason: orphan_commits: 3 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))
-- signal: orphan commits — 3 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))
+Health: **amber** — basis: signals — owner: none — reason: orphan_commits: 4 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); aabcf481801b54203f0599ba7b3dfc8d58c230d7 (feat: agents-doc command (genesis-ucv8)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))
+- signal: orphan commits — 4 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); aabcf481801b54203f0599ba7b3dfc8d58c230d7 (feat: agents-doc command (genesis-ucv8)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))
 
 ## Sources & freshness
 
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
 | beads | present | 2026-12-23T02:57:23Z | fresh | none |
-| git | present | 2026-12-23T03:34:49Z | fresh | none |
+| git | present | 2026-12-29T19:30:40Z | fresh | none |
 | openspec | present | 2026-12-14T21:11:38Z | stale | none |
 | whisper | present | 2026-10-15T14:38:02Z | stale | none |
 | curation | present | 2026-11-18T21:12:09Z | stale | none |
 
 Curation: updated_at 2026-11-18T21:12:09Z; confirmed_at none.
 
-Freshness: generated_at 2026-12-29T19:30:39Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-29T20:16:41Z; per-source observed_at and staleness are listed above.

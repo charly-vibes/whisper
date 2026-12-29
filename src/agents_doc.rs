@@ -53,8 +53,7 @@ through exactly one destination per call.
 - `turu status` / `turu doctor` — one path envelope / deep diagnostics
 
 <!-- always -->
-- Resolve, never guess: use `turu resolve <scope>` for destinations and route every write through `turu append`/`turu distill` instead of ad-hoc notes.
-- JSON is stdout-only: never merge stderr into `--json` stdout (no `2>&1`); human and error lines go to stderr.
-- `--supersedes` targets a live in-scope entry id from `turu recall <scope> --json`; already-superseded or foreign ids error with live-id hints.
+- Resolve, never guess: route writes through `turu append`/`turu distill`, destinations via `turu resolve <scope>`.
+- JSON is stdout-only: never merge stderr into `--json` stdout; `--supersedes` takes a live in-scope id only.
 <!-- /always -->
 ";

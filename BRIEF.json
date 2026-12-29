@@ -6,7 +6,7 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-29",
-    "generated_at": "2026-12-29T19:30:39.221308137Z",
+    "generated_at": "2026-12-29T20:16:41.752707405Z",
     "sources": [
       {
         "name": "beads",
@@ -18,7 +18,7 @@
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-23T03:34:49Z",
+        "observed_at": "2026-12-29T19:30:40Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -214,6 +214,12 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "aabcf481801b54203f0599ba7b3dfc8d58c230d7",
+        "committed_at": "2026-12-29T19:30:40Z",
+        "subject": "feat: agents-doc command (genesis-ucv8)",
+        "outcome": null
+      },
+      {
         "sha": "e97fefaa473ee1e850aa5ca01cb09c508cb8dc4f",
         "committed_at": "2026-12-23T03:34:49Z",
         "subject": "distill: validate persisted digests via genesis::digest (whisper-j5x)",
@@ -236,12 +242,6 @@
         "committed_at": "2026-12-15T00:17:49Z",
         "subject": "knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)",
         "outcome": null
-      },
-      {
-        "sha": "bcba7fa348cba136c7f45e7016569c2461fc7867",
-        "committed_at": "2026-12-14T23:28:26Z",
-        "subject": "fix(release): contract-bundle asset name matches make-contract-bundle output",
-        "outcome": null
       }
     ],
     "health": {
@@ -250,21 +250,21 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "3 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))"
+          "reason": "4 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); aabcf481801b54203f0599ba7b3dfc8d58c230d7 (feat: agents-doc command (genesis-ucv8)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 3 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))"
+      "reason": "orphan_commits: 4 commits in the 14-day window link no tracker id or open work-item path: 05ed6bdfb342240f4f1f80b4232e107230f71e89 (knowledge: release-pipeline contract + ddl-gates commit ritual (repo scope)); 9f43594aa2a48f41f903822f621800490acac160 (chore: arm ddl gates (DDL-yo1a)); aabcf481801b54203f0599ba7b3dfc8d58c230d7 (feat: agents-doc command (genesis-ucv8)); acd4cac5a89942c77bcaf33ec7f7280aa2146c24 (fix: evidence the swept closes blocking arming (DDL-yo1a))"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
         "next": 3,
-        "recent": 136
+        "recent": 137
       }
     },
-    "head_sha": "e97fefaa473ee1e850aa5ca01cb09c508cb8dc4f",
-    "source_hash": "48b26b842a137e120a858fd4b2d88011fe961a75a42606bb5c73b3216cf17899",
+    "head_sha": "aabcf481801b54203f0599ba7b3dfc8d58c230d7",
+    "source_hash": "bc6fb3fe18c0cbd517d8b83333597df25df93e62c82a4ffa716da467ad1ecb31",
     "warnings": []
   },
   "warnings": [],
