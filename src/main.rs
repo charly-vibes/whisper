@@ -13,6 +13,7 @@ use std::process::exit;
 
 use clap::{Parser, Subcommand};
 use genesis::guide::{CliFormat, CliVerbosity, Output, OutputFormat, Verbosity};
+mod agents_doc;
 mod cmds;
 
 use whisper::{CLI_VERSION, entry};
@@ -153,6 +154,8 @@ pub(crate) enum Commands {
         #[arg(long)]
         file: Option<String>,
     },
+    /// Print the turu agent guide for ddl's progressive agent docs.
+    AgentsDoc,
     /// Install the first-party whisper skill pack (managed by turu).
     Skill {
         #[command(subcommand)]
@@ -212,6 +215,13 @@ fn main() {
         Ok(cli) => cli,
         Err(err) => exit(handle_parse_error(err)),
     };
+    // agents-doc is a raw-markdown display verb, not an envelope verb: the
+    // guide must print verbatim regardless of --json/--human and must not
+    // touch the workspace (ddl captures it per turu version).
+    if matches!(cli.command, Commands::AgentsDoc) {
+        print!("{}", agents_doc::GUIDE);
+        exit(0);
+    }
     FORMAT.with(|f| f.set(cli.format.format()));
     VERBOSITY.with(|v| v.set(cli.verbose.verbosity()));
 
