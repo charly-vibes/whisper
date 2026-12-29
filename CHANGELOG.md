@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-29
+
+### Added
+
+- **`turu agents-doc`**: prints the static version-locked agent guide
+  (trigger line + always-on rules + orientation body) per the fleet's
+  agents-doc contract (genesis-ucv8) — `ddl agents sync` captures it into
+  `.ddl/agents/turu.md` and re-homes the TURU root block onto its `always`
+  section.
+
 ## [0.12.0] - 2026-12-14
 
 ### Added
